@@ -28,10 +28,10 @@ export function HomeView({ camps, live, pujas }: { camps: CampRecord[]; live: bo
           priority
           sizes="100vw"
           onLoad={() => setHeroReady(true)}
-          className={`object-cover object-top transition duration-700 motion-reduce:blur-0 motion-reduce:transition-none ${heroReady ? "opacity-100 blur-0" : "opacity-80 blur-sm"}`}
+          className={`pointer-events-none object-cover object-top transition duration-700 motion-reduce:blur-0 motion-reduce:transition-none ${heroReady ? "opacity-100 blur-0" : "opacity-80 blur-sm"}`}
         />
-        <div className="absolute inset-0 z-10 bg-gradient-to-t from-black via-black/75 to-black/25" />
-        <div className="relative z-10 mx-auto w-full max-w-6xl px-4 pb-16 pt-32">
+        <div className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-t from-black via-black/75 to-black/25" />
+        <div className="relative z-20 mx-auto w-full max-w-6xl px-4 pb-20 pt-32">
           <p className="mb-3 text-sm text-orange-100">{t("Magh Mela 2027 · Prayagraj", "माघ मेला 2027 · प्रयागराज")}</p>
           <h1 className="max-w-3xl font-serif text-4xl leading-tight md:text-5xl">{t("Magh Mela 2027 tent booking in Prayagraj", "प्रयागराज में माघ मेला 2027 टेंट बुकिंग")}</h1>
           <p className="mt-3 max-w-3xl font-serif text-2xl text-white/90 md:text-3xl">{t("Your sanctuary at Sangam", "संगम तट पर आपका घर")}</p>

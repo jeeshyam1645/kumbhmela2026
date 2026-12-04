@@ -27,6 +27,8 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 5.5rem;
+  scroll-padding-bottom: 5.5rem;
+  touch-action: manipulation;
 }
 
 body {
@@ -61,8 +63,7 @@ h3 {
     @apply focus-visible:border-saffron focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-saffron;
   }
   .card {
-    @apply rounded-2xl border border-line bg-paper text-ink shadow-sm transition duration-200;
-    @apply hover:-translate-y-0.5 hover:shadow-md;
+    @apply rounded-2xl border border-line bg-paper text-ink shadow-sm;
   }
   .link {
     @apply rounded-sm text-saffron-dark underline-offset-2 hover:underline;
@@ -83,6 +84,16 @@ h3 {
 
 .dark .text-red-700 {
   color: rgb(var(--danger));
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card {
+    transition: transform 200ms, box-shadow 200ms;
+  }
+  .card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

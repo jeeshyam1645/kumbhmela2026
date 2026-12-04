@@ -30,7 +30,14 @@ export function Pwa() {
 
   useEffect(() => {
     if (process.env.NODE_ENV !== "production" || !("serviceWorker" in navigator)) return;
+    const hadController = !!navigator.serviceWorker.controller;
+    const onChange = () => {
+      if (!hadController) return;
+      window.location.reload();
+    };
+    navigator.serviceWorker.addEventListener("controllerchange", onChange);
     navigator.serviceWorker.register("/sw.js").catch(() => {});
+    return () => navigator.serviceWorker.removeEventListener("controllerchange", onChange);
   }, []);
 
   useEffect(() => {
@@ -73,10 +80,8 @@ export function Pwa() {
 
   if (pathname.startsWith("/admin") || (!promptEvent && !showIos)) return null;
 
-  const aboveBar = pathname !== "/thank-you";
-
   return (
-    <div className={`fixed inset-x-3 z-40 md:hidden ${aboveBar ? "bottom-[4.5rem]" : "bottom-3"}`} role="region" aria-label={t("Install app", "ऐप इंस्टॉल करें")}>
+    <div className="relative mx-3 mb-3 mt-4 md:hidden" role="region" aria-label={t("Install app", "ऐप इंस्टॉल करें")}>
       <div className="flex items-center gap-3 rounded-2xl border border-line bg-paper px-3 py-2 text-ink shadow-lg">
         <img src="/icons/icon-192.png" alt="" width={36} height={36} className="h-9 w-9 shrink-0" />
         <p className="min-w-0 flex-1 text-sm leading-snug">

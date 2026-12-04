@@ -50,10 +50,10 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <Providers>
           <GoogleAds />
           <Header />
-          <main className="min-h-screen pb-16 md:pb-0">{children}</main>
+          <main className="min-h-screen pb-[calc(4.5rem+env(safe-area-inset-bottom))] md:pb-0">{children}</main>
+          <Pwa />
           <Footer />
           <MobileBar />
-          <Pwa />
           <Analytics />
         </Providers>
       </body>
