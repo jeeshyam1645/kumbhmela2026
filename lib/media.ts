@@ -54,8 +54,9 @@ export const swissCottageMedia = {
 };
 
 export const deluxeTentMedia = {
-  image: "/media/deluxe-tent.webp",
-  alt: "Patterned canvas tents in the camp at the 2019 Prayagraj Kumbh Mela",
+  image: "/media/swiss-cottage-interior-2.webp",
+  imageFallback: "/media/swiss-cottage-interior-2.jpg",
+  alt: "Beds with blankets inside a tent at the Magh Mela camp",
 };
 
 export const epTentPhotos = {
@@ -120,6 +121,7 @@ export function campAlt(nameEn: string) {
 export function campImageFallback(nameEn: string) {
   const name = nameEn.toLowerCase();
   if (name.includes("swiss")) return swissCottageMedia.imageFallback;
+  if (name.includes("deluxe")) return deluxeTentMedia.imageFallback;
   if (isEpFamily(name)) return epTentPhotos.familyExterior.jpg;
   if (isEpShared(name)) return epTentPhotos.sharedExterior.jpg;
   return undefined;

@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { headers } from "next/headers";
 import { Analytics } from "@vercel/analytics/next";
 import { Lora, Poppins } from "next/font/google";
 import { Footer } from "@/components/Footer";
@@ -15,8 +16,8 @@ const serif = Lora({ subsets: ["latin"], weight: ["400", "600", "700"], style: [
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: "Magh Mela Camp Booking - Prayagraj 2027",
-  description: "Camps 500 m from Sangam, 50 m from Ganga ji, and 300 m from Bade Hanuman ji Mandir in Prayagraj for Magh Mela 2027.",
+  title: "Magh Mela 2027 Tent Booking in Prayagraj near Sangam",
+  description: "Book Swiss Cottage, Deluxe, and EP tents for Magh Mela 2027 in Prayagraj, 500 m from Sangam, 50 m from Ganga ji, and 300 m from Bade Hanuman ji Mandir.",
   openGraph: {
     url: site.url,
     siteName: site.name,
@@ -41,9 +42,10 @@ export const viewport: Viewport = {
   ],
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const lang = (await headers()).get("x-locale") === "hi" ? "hi" : "en";
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang={lang} suppressHydrationWarning>
       <body className={`${sans.variable} ${serif.variable} font-sans antialiased`}>
         <Providers>
           <GoogleAds />

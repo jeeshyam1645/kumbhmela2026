@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { site } from "@/lib/site";
+import { MapsLink } from "./MapsLink";
 import { useT } from "./Language";
 
 export function Footer() {
@@ -28,6 +29,7 @@ export function Footer() {
           <a className="block text-orange-100/80" href={`tel:${site.phone}`}>{site.phoneDisplay}</a>
           <a className="block text-orange-100/80" href={`mailto:${site.email}`}>{site.email}</a>
           <p className="text-orange-100/80">{t("500 m from Sangam · 50 m from Ganga ji", "संगम से 500 मीटर · गंगा जी से 50 मीटर")}</p>
+          <MapsLink className="inline-block text-orange-100 underline" />
         </div>
         <div className="space-y-2 text-sm">
           <p className="font-semibold">{t("Legal", "कानूनी")}</p>

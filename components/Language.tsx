@@ -1,29 +1,31 @@
 "use client";
 
 import { createContext, useContext, useEffect, useState } from "react";
-
-type Lang = "en" | "hi";
+import { usePathname } from "next/navigation";
+import { isHindiPath, type Locale } from "@/lib/locale";
 
 const LanguageContext = createContext<{
-  lang: Lang;
-  setLang: (lang: Lang) => void;
+  lang: Locale;
+  setLang: (lang: Locale) => void;
   t: (en: string, hi: string) => string;
 } | null>(null);
 
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
-  const [lang, setLangState] = useState<Lang>("en");
+  const pathname = usePathname();
+  const routeLang: Locale = isHindiPath(pathname) ? "hi" : "en";
+  const [lang, setLangState] = useState<Locale>(routeLang);
+  const [trackedPath, setTrackedPath] = useState(pathname);
+
+  if (pathname !== trackedPath) {
+    setTrackedPath(pathname);
+    setLangState(routeLang);
+  }
 
   useEffect(() => {
-    const saved = localStorage.getItem("language");
-    if (saved === "hi" || saved === "en") setLangState(saved);
-  }, []);
-
-  useEffect(() => {
-    localStorage.setItem("language", lang);
-    document.documentElement.lang = lang;
+    document.documentElement.lang = lang === "hi" ? "hi" : "en";
   }, [lang]);
 
-  const setLang = (next: Lang) => setLangState(next);
+  const setLang = (next: Locale) => setLangState(next);
   const t = (en: string, hi: string) => (lang === "hi" ? hi : en);
 
   return <LanguageContext.Provider value={{ lang, setLang, t }}>{children}</LanguageContext.Provider>;

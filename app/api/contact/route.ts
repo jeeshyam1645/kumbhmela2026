@@ -3,23 +3,13 @@ import { z } from "zod";
 import { eq } from "drizzle-orm";
 import { getDb } from "@/lib/db";
 import { ensureEnquiriesTable } from "@/lib/ensure-enquiries";
+import { enquirySchema } from "@/lib/enquiry";
 import { clientIp, rateLimit } from "@/lib/rate-limit";
 import { enquiries } from "@/lib/schema";
 
 export const runtime = "nodejs";
 
-const schema = z.object({
-  name: z.string().trim().min(2).max(80),
-  mobile: z.string().trim().min(10).max(20),
-  email: z.string().trim().email().max(200).optional().or(z.literal("")),
-  message: z.string().trim().max(2000).optional().or(z.literal("")),
-  tentType: z.string().trim().max(80).optional().or(z.literal("")),
-  checkIn: z.string().trim().max(20).optional().or(z.literal("")),
-  checkOut: z.string().trim().max(20).optional().or(z.literal("")),
-  guests: z.coerce.number().int().min(1).max(50).optional(),
-  company: z.string().max(200).optional(),
-  turnstileToken: z.string().optional(),
-});
+const schema = enquirySchema;
 
 async function turnstileOk(token: string | undefined, ip: string) {
   const secret = process.env.TURNSTILE_SECRET_KEY;

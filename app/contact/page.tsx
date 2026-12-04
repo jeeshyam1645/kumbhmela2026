@@ -1,4 +1,7 @@
+import { CancellationSummary } from "@/components/CancellationSummary";
 import { EnquiryForm } from "@/components/EnquiryForm";
+import { GuestReviews } from "@/components/GuestReviews";
+import { MapsLink } from "@/components/MapsLink";
 import { pageMeta, site } from "@/lib/site";
 
 export const metadata = pageMeta(
@@ -14,8 +17,8 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
     <div className="mx-auto grid max-w-6xl gap-8 px-4 pt-28 pb-16 lg:grid-cols-[1.4fr_0.8fr]">
       <div>
         <h1 className="font-serif text-4xl">Contact us</h1>
-        <p className="mt-3 text-ink/70">No login needed. Share your dates and tent, and the team aims to call within 2 hours.</p>
-        <div className="card mt-6 p-5">
+        <p className="mt-3 text-ink/70">No login needed. Share your tent, and your dates if you already know them. The team aims to call within 2 hours.</p>
+        <div id="enquiry" className="card mt-6 scroll-mt-28 p-5">
           <EnquiryForm defaultTent={params.tent || ""} defaultNote={note} />
         </div>
       </div>
@@ -24,8 +27,11 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
         <a className="block" href={`tel:${site.phone}`}>{site.phoneDisplay}</a>
         <a className="block" href={`mailto:${site.email}`}>{site.email}</a>
         <p>Prayagraj, Uttar Pradesh. 500 m from Sangam, 50 m from Ganga ji, and 300 m from Bade Hanuman ji Mandir (Lete Hanuman ji).</p>
+        <MapsLink className="inline-block font-semibold text-saffron-dark underline" />
+        <CancellationSummary />
         <p className="text-ink/80">Satvik meals, guarded compound, and purohit arrangements are part of the stay.</p>
       </aside>
+      <GuestReviews />
     </div>
   );
 }

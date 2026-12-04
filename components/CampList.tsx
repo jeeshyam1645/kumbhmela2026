@@ -6,6 +6,7 @@ import { useSession } from "next-auth/react";
 import type { CampRecord } from "@/lib/queries";
 import { trackEvent } from "@/lib/gtag";
 import { campAlt, campImageFallback, displayImage } from "@/lib/media";
+import { localizedHref } from "@/lib/locale";
 import { EP_FAMILY_NAME } from "@/lib/site";
 import { SoftImage } from "./SoftImage";
 import { useToast } from "./Toast";
@@ -53,7 +54,7 @@ export function CampList({ camps, live }: { camps: CampRecord[]; live: boolean }
               <p className="text-xs uppercase tracking-wide text-ink/75">{camp.capacity}</p>
               {price && <p className="text-sm font-semibold text-saffron-dark">{price}</p>}
               {live && camp.id > 0 && !family ? <CallbackForm camp={camp} /> : (
-                <Link className="btn-primary w-full" href={`/contact?tent=${encodeURIComponent(camp.nameEn)}`}>{t("Send enquiry", "पूछताछ भेजें")}</Link>
+                <Link className="btn-primary w-full" href={`${localizedHref("/contact", lang)}?tent=${encodeURIComponent(camp.nameEn)}`}>{t("Send enquiry", "पूछताछ भेजें")}</Link>
               )}
             </div>
           </article>
@@ -65,14 +66,14 @@ export function CampList({ camps, live }: { camps: CampRecord[]; live: boolean }
 
 function CallbackForm({ camp }: { camp: CampRecord }) {
   const { data } = useSession();
-  const { t } = useT();
+  const { t, lang } = useT();
   const [open, setOpen] = useState(false);
   const [message, setMessage] = useState("");
   const [pending, setPending] = useState(false);
   const toast = useToast();
 
   if (!data?.user) {
-    return <Link className="btn-primary w-full" href={`/contact?tent=${encodeURIComponent(camp.nameEn)}`}>{t("Send enquiry", "पूछताछ भेजें")}</Link>;
+    return <Link className="btn-primary w-full" href={`${localizedHref("/contact", lang)}?tent=${encodeURIComponent(camp.nameEn)}`}>{t("Send enquiry", "पूछताछ भेजें")}</Link>;
   }
 
   async function submit(event: React.FormEvent<HTMLFormElement>) {
