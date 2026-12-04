@@ -27,6 +27,7 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       { source: "/accommodation/dormitory", destination: "/accommodation/ep-tent", permanent: true },
+      { source: "/about", destination: "/about-us", permanent: true },
     ];
   },
   images: {
