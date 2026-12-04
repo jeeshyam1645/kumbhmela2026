@@ -1,6 +1,6 @@
 /* Static-asset cache only. HTML is network-first and is never stored.
    /api and every non-GET request (form posts) are left to the network. */
-const CACHE = "magh-mela-static-v1";
+const CACHE = "magh-mela-static-v2";
 const OFFLINE_URL = "/offline.html";
 
 const PRECACHE = [OFFLINE_URL, "/icons/icon-192.png", "/icons/icon-512.png", "/apple-touch-icon.png"];

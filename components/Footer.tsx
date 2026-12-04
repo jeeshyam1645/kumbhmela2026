@@ -8,7 +8,7 @@ import { useT } from "./Language";
 export function Footer() {
   const { t } = useT();
   return (
-    <footer className="bg-[#24160f] text-[#f6e7d4]">
+    <footer className="bg-[#24160f] pb-[calc(4.5rem+env(safe-area-inset-bottom))] text-[#f6e7d4] md:pb-0">
       <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 md:grid-cols-4">
         <div>
           <p className="font-serif text-xl">{t("Magh Mela 2027", "माघ मेला 2027")}</p>
