@@ -5,6 +5,7 @@ import { Footer } from "@/components/Footer";
 import { GoogleAds } from "@/components/GoogleAds";
 import { Header } from "@/components/Header";
 import { MobileBar } from "@/components/MobileBar";
+import { Pwa } from "@/components/Pwa";
 import { Providers } from "@/components/Providers";
 import { site } from "@/lib/site";
 import "./globals.css";
@@ -23,6 +24,14 @@ export const metadata: Metadata = {
     images: [{ url: site.ogImage, width: 1200, height: 630, alt: "Magh Mela Stays – Camps near Sangam, Prayagraj" }],
   },
   twitter: { card: "summary_large_image", images: [site.ogImage] },
+  appleWebApp: {
+    capable: true,
+    title: "Magh Mela Stays",
+    statusBarStyle: "default",
+  },
+  other: {
+    "apple-mobile-web-app-capable": "yes",
+  },
 };
 
 export const viewport: Viewport = {
@@ -42,6 +51,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <main className="min-h-screen pb-16 md:pb-0">{children}</main>
           <Footer />
           <MobileBar />
+          <Pwa />
           <Analytics />
         </Providers>
       </body>
