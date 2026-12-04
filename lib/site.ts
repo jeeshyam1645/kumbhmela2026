@@ -15,7 +15,8 @@ export const site = {
   phoneDisplay: "+91 99363 99677",
   whatsapp: "919936399677",
   email: "maghmelastays@gmail.com",
-  ogImage: "https://maghmelastays.in/og-image.png",
+  ogImage: "https://maghmelastays.in/og-image.jpg",
+  mapsUrl: "https://www.google.com/maps/search/?api=1&query=Magh+Mela+Stays+near+Sangam+Prayagraj",
 };
 
 export const tentOffers = [
@@ -88,13 +89,21 @@ export const guestFaqs = [
   },
 ];
 
+const hindiPaths = new Set(["/", "/accommodation", "/contact"]);
+
 export function pageMeta(title: string, description: string, path: string, image = site.ogImage): Metadata {
-  const full = title.includes("Magh Mela") ? title : `${title} | ${site.name}`;
-  const url = `${site.url}${path}`;
+  const full = /Magh Mela|माघ मेला/.test(title) ? title : `${title} | ${site.name}`;
+  const url = `${site.url}${path === "/" ? "/" : path}`;
+  const base = path === "/hi" ? "/" : path.startsWith("/hi/") ? path.slice(3) : path;
+  const englishUrl = `${site.url}${base === "/" ? "/" : base}`;
+  const hindiUrl = `${site.url}${base === "/" ? "/hi" : `/hi${base}`}`;
+  const languages = hindiPaths.has(base)
+    ? { en: englishUrl, hi: hindiUrl, "x-default": englishUrl }
+    : undefined;
   return {
     title: full,
     description,
-    alternates: { canonical: url },
+    alternates: { canonical: url, ...(languages ? { languages } : {}) },
     openGraph: {
       title: full,
       description,
@@ -131,6 +140,13 @@ export function lodgingJsonLd() {
     email: site.email,
     image: site.ogImage,
     description: "500 m from Sangam, 50 m from Ganga ji, and 300 m from Bade Hanuman ji Mandir (Lete Hanuman ji).",
+    sameAs: [site.mapsUrl],
+    hasMap: site.mapsUrl,
+    geo: {
+      "@type": "GeoCoordinates",
+      latitude: 25.4246,
+      longitude: 81.8851,
+    },
     address: {
       "@type": "PostalAddress",
       streetAddress: "500 m from Sangam, 50 m from Ganga ji, 300 m from Bade Hanuman ji Mandir",
@@ -177,17 +193,26 @@ export function eventJsonLd() {
       },
     },
     description: "Magh Mela 2027 at the Sangam in Prayagraj, from Makar Sankranti on 15 January through Maha Shivaratri on 6 March.",
+    image: [site.ogImage],
     organizer: { "@type": "Organization", name: site.name, url: site.url, telephone: site.phone },
+    performer: { "@type": "Organization", name: site.name, url: site.url },
+    offers: {
+      "@type": "AggregateOffer",
+      url: `${site.url}/contact`,
+      priceCurrency: "INR",
+      lowPrice: EP_SHARED_PRICE,
+      availability: "https://schema.org/InStock",
+    },
   };
 }
 
-export function faqJsonLd() {
+export function faqJsonLd(lang: "en" | "hi" = "en") {
   return {
     "@type": "FAQPage",
     mainEntity: guestFaqs.map((faq) => ({
       "@type": "Question",
-      name: faq.question,
-      acceptedAnswer: { "@type": "Answer", text: faq.answer },
+      name: lang === "hi" ? faq.questionHi : faq.question,
+      acceptedAnswer: { "@type": "Answer", text: lang === "hi" ? faq.answerHi : faq.answer },
     })),
   };
 }

@@ -7,7 +7,10 @@ import { Landmark, MapPin, Waves } from "lucide-react";
 import type { CampRecord, PujaRecord } from "@/lib/queries";
 import { bathingDates, bathingDatesNote, formatPrayagraj, guestFaqs, site, tentOffers, whatsAppLink } from "@/lib/site";
 import { cloudinaryUrl, swissCottageMedia } from "@/lib/media";
+import { localizedHref } from "@/lib/locale";
 import { CampList } from "./CampList";
+import { GuestReviews } from "./GuestReviews";
+import { MapsLink } from "./MapsLink";
 import { useT } from "./Language";
 
 export function HomeView({ camps, live, pujas }: { camps: CampRecord[]; live: boolean; pujas: PujaRecord[] }) {
@@ -30,9 +33,11 @@ export function HomeView({ camps, live, pujas }: { camps: CampRecord[]; live: bo
         <div className="absolute inset-0 z-10 bg-gradient-to-t from-black via-black/75 to-black/25" />
         <div className="relative z-10 mx-auto w-full max-w-6xl px-4 pb-16 pt-32">
           <p className="mb-3 text-sm text-orange-100">{t("Magh Mela 2027 · Prayagraj", "माघ मेला 2027 · प्रयागराज")}</p>
-          <h1 className="max-w-3xl font-serif text-4xl leading-tight md:text-6xl">{t("Your sanctuary at Sangam", "संगम तट पर आपका घर")}</h1>
-          <p className="mt-4 max-w-xl text-lg text-white/85">{t("Swiss Cottage tents, and a quiet place to rest after the holy dip.", "स्विस कॉटेज टेंट, और स्नान के बाद विश्राम के लिए एक शांत स्थान।")}</p>
+          <h1 className="max-w-3xl font-serif text-4xl leading-tight md:text-5xl">{t("Magh Mela 2027 tent booking in Prayagraj", "प्रयागराज में माघ मेला 2027 टेंट बुकिंग")}</h1>
+          <p className="mt-3 max-w-3xl font-serif text-2xl text-white/90 md:text-3xl">{t("Your sanctuary at Sangam", "संगम तट पर आपका घर")}</p>
+          <p className="mt-4 max-w-xl text-lg text-white/85">{t("Swiss Cottage, Deluxe, and EP tents near Sangam, and a quiet place to rest after the holy dip.", "संगम के पास स्विस कॉटेज, डीलक्स और ईपी टेंट, और स्नान के बाद विश्राम के लिए एक शांत स्थान।")}</p>
           <div className="mt-8 flex flex-wrap gap-3">
+            <Link className="btn-primary" href={`${localizedHref("/contact", lang)}#enquiry`}>{t("Send enquiry", "पूछताछ भेजें")}</Link>
             <a className="btn-wa" href={whatsAppLink(t("Namaste, I am interested in Magh Mela 2027 accommodation.", "नमस्ते, मुझे माघ मेला 2027 के आवास में रुचि है।"))} target="_blank" rel="noopener noreferrer">{t("Plan on WhatsApp", "व्हाट्सएप पर योजना")}</a>
             <Link className="btn bg-white/15 text-white ring-1 ring-white/40" href="/accommodation/swiss-cottage">{t("See the Swiss Cottage", "स्विस कॉटेज देखें")}</Link>
           </div>
@@ -62,6 +67,9 @@ export function HomeView({ camps, live, pujas }: { camps: CampRecord[]; live: bo
             <p className="mt-1 text-sm text-ink/70">{text}</p>
           </div>
         ))}
+        <p className="md:col-span-3">
+          <MapsLink className="text-sm font-semibold text-saffron-dark underline" />
+        </p>
       </section>
 
       <section className="mx-auto max-w-6xl px-4 py-6">
@@ -70,10 +78,12 @@ export function HomeView({ camps, live, pujas }: { camps: CampRecord[]; live: bo
             <h2 className="font-serif text-3xl">{t("Stays", "आवास")}</h2>
             <p className="mt-2 text-sm text-ink/70">{tentOffers.map((offer) => offer.name).join(" · ")}</p>
           </div>
-          <Link href="/accommodation" className="text-sm font-semibold text-saffron-dark">{t("All tents", "सभी टेंट")}</Link>
+          <Link href={localizedHref("/accommodation", lang)} className="text-sm font-semibold text-saffron-dark">{t("All tents", "सभी टेंट")}</Link>
         </div>
         <CampList camps={camps} live={live} />
       </section>
+
+      <GuestReviews />
 
       <section id="stays" className="scroll-mt-28 bg-soft py-14">
         <div className="mx-auto max-w-6xl px-4">
@@ -83,7 +93,7 @@ export function HomeView({ camps, live, pujas }: { camps: CampRecord[]; live: bo
               <div key={puja.id} className="card p-5">
                 <h3 className="font-serif text-xl">{lang === "hi" && puja.nameHi ? puja.nameHi : puja.nameEn}</h3>
                 <p className="mt-2 text-sm text-ink/70">{lang === "hi" && puja.descriptionHi ? puja.descriptionHi : puja.descriptionEn}</p>
-                <Link className="mt-4 inline-block text-sm font-semibold text-saffron-dark" href={`/contact?puja=${encodeURIComponent(puja.nameEn)}`}>{t("Ask about this ritual", "इस अनुष्ठान के बारे में पूछें")}</Link>
+                <Link className="mt-4 inline-block text-sm font-semibold text-saffron-dark" href={`${localizedHref("/contact", lang)}?puja=${encodeURIComponent(puja.nameEn)}`}>{t("Ask about this ritual", "इस अनुष्ठान के बारे में पूछें")}</Link>
               </div>
             ))}
           </div>
@@ -135,7 +145,7 @@ export function HomeView({ camps, live, pujas }: { camps: CampRecord[]; live: bo
       <section className="bg-[url('/textures/cubes.png')] bg-saffron py-16 text-center text-white">
         <h2 className="font-serif text-4xl">{t("Ready to plan the stay?", "प्रवास की योजना बनाएँ?")}</h2>
         <p className="mt-3">{t("Call", "कॉल")} <a className="underline" href={`tel:${site.phone}`}>{site.phoneDisplay}</a></p>
-        <Link className="btn mt-6 bg-white text-saffron-dark" href="/contact">{t("Send an enquiry", "पूछताछ भेजें")}</Link>
+        <Link className="btn mt-6 bg-white text-saffron-dark" href={`${localizedHref("/contact", lang)}#enquiry`}>{t("Send an enquiry", "पूछताछ भेजें")}</Link>
       </section>
     </div>
   );

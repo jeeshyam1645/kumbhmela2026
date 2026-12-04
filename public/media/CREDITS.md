@@ -1,18 +1,14 @@
 # Image credits
 
-The Deluxe Tent photo was downloaded from Wikimedia Commons, resized so the long side is at most 1600 pixels, and converted to WebP. That resize is a change to the original, as the CC BY licences ask us to note.
+The Swiss Cottage, Deluxe Tent, and EP Tent photographs are the camp owner's own pictures. The poster frame and the walkthrough video were also supplied by Magh Mela Stays. They are not third-party stock.
 
-The Swiss Cottage photographs are the camp owner's own pictures of that tent. The poster frame and the walkthrough video were also supplied by Magh Mela Stays. They are not third-party stock.
-
-## deluxe-tent.webp
+## Deluxe Tent card
 
 - Used for: Deluxe Tent
-- Description: Patterned canvas tents in the camp at the 2019 Prayagraj Kumbh Mela
-- Author: Ninara (Helsinki, Finland)
-- Source: https://commons.wikimedia.org/wiki/File:Kumbh_Mela_2019,_January_15_-_March_4_(33383307738).jpg
-- Original file: https://upload.wikimedia.org/wikipedia/commons/8/88/Kumbh_Mela_2019%2C_January_15_-_March_4_%2833383307738%29.jpg
-- Licence: Creative Commons Attribution 2.0 Generic (CC BY 2.0)
-- Licence URL: https://creativecommons.org/licenses/by/2.0/
+- Description: Beds with blankets inside a tent at this camp. The file is swiss-cottage-interior-2.
+- Author: Magh Mela Stays (the camp owner)
+- Source: a photograph taken of this camp
+- Licence: owned by Magh Mela Stays
 
 ## ep-tent-shared-exterior, ep-tent-family-exterior, ep-tent-dormitory, ep-tent-family
 

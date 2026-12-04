@@ -56,7 +56,7 @@ export function EnquiryForm({ defaultTent = "", defaultNote = "" }: { defaultTen
   async function onSubmit(event: React.FormEvent) {
     event.preventDefault();
     setError("");
-    if (form.checkOut <= form.checkIn) {
+    if (form.checkIn && form.checkOut && form.checkOut <= form.checkIn) {
       const text = t("Check-out must be after check-in.", "चेक-आउट चेक-इन के बाद होना चाहिए।");
       setError(text);
       toast(text, "err");
@@ -88,7 +88,9 @@ export function EnquiryForm({ defaultTent = "", defaultNote = "" }: { defaultTen
       return;
     }
     const guests = Number(form.guests);
-    const nights = Math.round((new Date(`${form.checkOut}T00:00:00+05:30`).getTime() - new Date(`${form.checkIn}T00:00:00+05:30`).getTime()) / 86400000);
+    const nights = form.checkIn && form.checkOut
+      ? Math.round((new Date(`${form.checkOut}T00:00:00+05:30`).getTime() - new Date(`${form.checkIn}T00:00:00+05:30`).getTime()) / 86400000)
+      : 0;
     const value = form.tentType === EP_SHARED_NAME && nights >= 1 ? EP_SHARED_PRICE * guests * nights : undefined;
     trackEvent("generate_lead", { tent: form.tentType, guests, currency: "INR", value });
     toast(t("Enquiry sent.", "पूछताछ भेज दी गई।"), "ok");
@@ -116,11 +118,11 @@ export function EnquiryForm({ defaultTent = "", defaultNote = "" }: { defaultTen
             {Array.from({ length: 10 }, (_, i) => <option key={i + 1}>{i + 1}</option>)}
           </select>
         </label>
-        <label className="block text-sm">{t("Check-in", "चेक-इन")}
-          <input className="field mt-1" required type="date" value={form.checkIn} onChange={(e) => set("checkIn", e.target.value)} />
+        <label className="block text-sm">{t("Check-in (optional)", "चेक-इन (वैकल्पिक)")}
+          <input className="field mt-1" type="date" value={form.checkIn} onChange={(e) => set("checkIn", e.target.value)} />
         </label>
-        <label className="block text-sm">{t("Check-out", "चेक-आउट")}
-          <input className="field mt-1" required type="date" value={form.checkOut} onChange={(e) => set("checkOut", e.target.value)} />
+        <label className="block text-sm">{t("Check-out (optional)", "चेक-आउट (वैकल्पिक)")}
+          <input className="field mt-1" type="date" value={form.checkOut} onChange={(e) => set("checkOut", e.target.value)} />
         </label>
       </div>
       <label className="block text-sm">{t("Message", "संदेश")}

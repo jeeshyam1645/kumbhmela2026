@@ -4,8 +4,8 @@ import { listCamps, listPujas } from "@/lib/queries";
 import { eventJsonLd, faqJsonLd, lodgingJsonLd, pageMeta } from "@/lib/site";
 
 export const metadata = pageMeta(
-  "Magh Mela Camp Booking - Prayagraj 2027",
-  "Book Swiss Cottage, Deluxe Tent, and EP Tent stays 500 m from Sangam, 50 m from Ganga ji, and 300 m from Bade Hanuman ji Mandir in Prayagraj for Magh Mela 2027.",
+  "Magh Mela 2027 Tent Booking in Prayagraj near Sangam",
+  "Book Swiss Cottage, Deluxe, and EP tents for Magh Mela 2027 in Prayagraj, 500 m from Sangam, 50 m from Ganga ji, and 300 m from Bade Hanuman ji Mandir.",
   "/",
 );
 

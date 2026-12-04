@@ -1,3 +1,4 @@
+import { unstable_cache } from "next/cache";
 import { desc, eq } from "drizzle-orm";
 import { getDb } from "./db";
 import { ensureEpCamps } from "./ep-tent";
@@ -73,7 +74,7 @@ function mapCamp(row: typeof camps.$inferSelect): CampRecord {
   };
 }
 
-export async function listCamps() {
+async function loadCamps() {
   const db = getDb();
   if (!db) return { camps: sortCamps(fallbackCamps), live: false };
   try {
@@ -86,7 +87,7 @@ export async function listCamps() {
   }
 }
 
-export async function listPujas() {
+async function loadPujas() {
   const db = getDb();
   if (!db) return fallbackPujas;
   try {
@@ -105,6 +106,9 @@ export async function listPujas() {
     return fallbackPujas;
   }
 }
+
+export const listCamps = unstable_cache(loadCamps, ["list-camps"], { revalidate: 300 });
+export const listPujas = unstable_cache(loadPujas, ["list-pujas"], { revalidate: 300 });
 
 export async function listBookingsForUser(userId: number) {
   const db = getDb();

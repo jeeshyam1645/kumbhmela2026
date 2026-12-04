@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { signOut, useSession } from "next-auth/react";
+import { localizedHref, publicPath } from "@/lib/locale";
 import { ThemeToggle } from "./ThemeToggle";
 import { useT } from "./Language";
 
@@ -23,8 +24,9 @@ export function Header() {
   const user = data?.user;
   const [open, setOpen] = useState(false);
   const [accountOpen, setAccountOpen] = useState(false);
-  const onHero = pathname === "/";
+  const onHero = pathname === "/" || pathname === "/hi";
   const glass = onHero && !open;
+  const basePath = publicPath(pathname);
 
   useEffect(() => {
     setOpen(false);
@@ -38,7 +40,7 @@ export function Header() {
   return (
     <header className={`fixed inset-x-0 top-0 z-40 border-b ${glass ? "border-transparent bg-gradient-to-b from-black/70 to-transparent" : "border-line bg-cream/95 text-ink backdrop-blur"}`}>
       <div className="mx-auto flex min-h-16 max-w-6xl items-center justify-between gap-3 px-4">
-        <Link href="/" className="flex min-h-11 items-center gap-2 font-serif text-lg font-semibold">
+        <Link href={localizedHref("/", lang)} className="flex min-h-11 items-center gap-2 font-serif text-lg font-semibold">
           <span className="grid h-11 w-11 place-items-center rounded-full bg-saffron text-white">म</span>
           <span className={glass ? "text-white" : "text-ink"}>Magh Mela</span>
         </Link>
@@ -47,9 +49,9 @@ export function Header() {
           {links.map((link) => (
             <Link
               key={link.href}
-              href={link.href}
+              href={localizedHref(link.href, lang)}
               className={`inline-flex min-h-11 items-center rounded-full px-3 text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-saffron ${
-                pathname === link.href || (link.href === "/guides" && pathname.startsWith("/guides")) ? "bg-saffron text-white" : glass ? "text-white hover:bg-white/15" : "text-ink hover:bg-soft"
+                basePath === link.href || (link.href === "/guides" && basePath.startsWith("/guides")) ? "bg-saffron text-white" : glass ? "text-white hover:bg-white/15" : "text-ink hover:bg-soft"
               }`}
             >
               {t(link.en, link.hi)}
@@ -66,7 +68,7 @@ export function Header() {
           </div>
           <div className="relative hidden lg:block">
             {status === "loading" ? (
-              <span className={`inline-flex h-11 w-24 rounded-full ${chip}`} />
+              <span className={`inline-flex h-11 w-11 rounded-full ${chip}`} />
             ) : user ? (
               <>
                 <button
@@ -84,11 +86,7 @@ export function Header() {
                   </div>
                 )}
               </>
-            ) : (
-              <Link href="/login" className={`inline-flex min-h-11 items-center rounded-full px-4 text-sm font-semibold ${chip}`}>
-                {t("Login", "लॉग इन")}
-              </Link>
-            )}
+            ) : null}
           </div>
           <button
             type="button"
@@ -107,7 +105,7 @@ export function Header() {
         <div id="mobile-nav" className="border-t border-line bg-paper px-4 py-3 text-ink lg:hidden">
           <nav className="space-y-1" aria-label={t("Mobile", "मोबाइल")}>
             {links.map((link) => (
-              <Link key={link.href} href={link.href} className="flex min-h-11 items-center rounded-xl px-3 hover:bg-soft active:bg-soft">
+              <Link key={link.href} href={localizedHref(link.href, lang)} className="flex min-h-11 items-center rounded-xl px-3 hover:bg-soft active:bg-soft">
                 {t(link.en, link.hi)}
               </Link>
             ))}
@@ -118,15 +116,11 @@ export function Header() {
             </div>
             <ThemeToggle />
           </div>
-          <div className="mt-3 border-t border-line pt-3">
-            {status === "loading" ? (
-              <p className="px-3 py-2 text-sm text-ink/70">{t("Loading account…", "खाता लोड हो रहा है…")}</p>
-            ) : user ? (
+          {user ? (
+            <div className="mt-3 border-t border-line pt-3">
               <AccountLinks t={t} />
-            ) : (
-              <Link href="/login" className="btn-primary w-full">{t("Login", "लॉग इन")}</Link>
-            )}
-          </div>
+            </div>
+          ) : null}
         </div>
       )}
     </header>
@@ -147,11 +141,20 @@ function AccountLinks({ t }: { t: (en: string, hi: string) => string }) {
 }
 
 function LangButtons({ lang, setLang, glass }: { lang: "en" | "hi"; setLang: (lang: "en" | "hi") => void; glass: boolean }) {
+  const pathname = usePathname();
+  const base = publicPath(pathname);
+  const enHref = localizedHref(base, "en");
+  const hiHref = localizedHref(base, "hi");
   const idle = glass ? "text-white" : "bg-paper text-ink";
+  const item = "inline-flex min-h-11 min-w-11 items-center justify-center px-3";
   return (
     <>
-      <button className={`min-h-11 min-w-11 px-3 ${lang === "en" ? "bg-saffron text-white" : idle}`} onClick={() => setLang("en")} type="button">EN</button>
-      <button className={`min-h-11 min-w-11 px-3 ${lang === "hi" ? "bg-saffron text-white" : idle}`} onClick={() => setLang("hi")} type="button" aria-label="हिंदी">हिं</button>
+      <Link href={enHref} hrefLang="en" className={`${item} ${lang === "en" ? "bg-saffron text-white" : idle}`} onClick={() => setLang("en")}>EN</Link>
+      {hiHref === enHref ? (
+        <button className={`${item} ${lang === "hi" ? "bg-saffron text-white" : idle}`} onClick={() => setLang("hi")} type="button" aria-label="हिंदी">हिं</button>
+      ) : (
+        <Link href={hiHref} hrefLang="hi" className={`${item} ${lang === "hi" ? "bg-saffron text-white" : idle}`} onClick={() => setLang("hi")} aria-label="हिंदी">हिं</Link>
+      )}
     </>
   );
 }
