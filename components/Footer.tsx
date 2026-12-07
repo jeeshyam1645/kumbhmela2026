@@ -12,7 +12,7 @@ export function Footer() {
       <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 md:grid-cols-4">
         <div>
           <p className="font-serif text-xl">{t("Magh Mela 2027", "माघ मेला 2027")}</p>
-          <p className="mt-2 text-sm text-orange-100/80">{t("500 m from Sangam, Prayagraj.", "संगम से 500 मीटर, प्रयागराज।")}</p>
+          <p className="mt-2 text-sm text-orange-100/80">{t("Sector 2, Sangam camp area, Prayagraj.", "सेक्टर 2, संगम क्षेत्र, प्रयागराज।")}</p>
         </div>
         <div className="space-y-2 text-sm">
           <p className="font-semibold">{t("Visit", "देखें")}</p>
@@ -28,7 +28,7 @@ export function Footer() {
           <p className="font-semibold">{t("Contact", "संपर्क")}</p>
           <a className="block text-orange-100/80" href={`tel:${site.phone}`}>{site.phoneDisplay}</a>
           <a className="block text-orange-100/80" href={`mailto:${site.email}`}>{site.email}</a>
-          <p className="text-orange-100/80">{t("500 m from Sangam · 50 m from Ganga ji", "संगम से 500 मीटर · गंगा जी से 50 मीटर")}</p>
+          <p className="text-orange-100/80">{t("Sector 2 · 500 m from Sangam · 50 m from Ganga ji", "सेक्टर 2 · संगम से 500 मीटर · गंगा जी से 50 मीटर")}</p>
           <MapsLink className="inline-block text-orange-100 underline" />
         </div>
         <div className="space-y-2 text-sm">

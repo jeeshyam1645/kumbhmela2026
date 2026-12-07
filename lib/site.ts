@@ -60,14 +60,14 @@ export const guestFaqs = [
   {
     question: "Where is the camp?",
     questionHi: "शिविर कहाँ है?",
-    answer: "The camp is 500 m from Sangam, 50 m from Ganga ji, and 300 m from Bade Hanuman ji Mandir (Lete Hanuman ji), in Prayagraj. The exact plot is the one allotted by the Mela Adhikari.",
-    answerHi: "शिविर संगम से 500 मीटर, गंगा जी से 50 मीटर, और बड़े हनुमान जी मंदिर (लेटे हनुमान जी) से 300 मीटर है, प्रयागराज में। सटीक भूखंड मेला अधिकारी द्वारा आवंटित स्थान पर होता है।",
+    answer: "Sector 2, Sangam camp area, Prayagraj. The camp is 500 m from Sangam, 50 m from Ganga ji, and 300 m from Bade Hanuman ji Mandir (Lete Hanuman ji). The exact plot is the one allotted by the Mela Adhikari.",
+    answerHi: "सेक्टर 2, संगम क्षेत्र, प्रयागराज। शिविर संगम से 500 मीटर, गंगा जी से 50 मीटर, और बड़े हनुमान जी मंदिर (लेटे हनुमान जी) से 300 मीटर है। सटीक भूखंड मेला अधिकारी द्वारा आवंटित स्थान पर होता है।",
   },
   {
     question: "How far is the camp from Sangam?",
     questionHi: "शिविर संगम से कितनी दूर है?",
-    answer: "500 m from Sangam. It is also 50 m from Ganga ji and 300 m from Bade Hanuman ji Mandir, also called Lete Hanuman ji.",
-    answerHi: "संगम से 500 मीटर। गंगा जी से 50 मीटर और बड़े हनुमान जी मंदिर, जिन्हें लेटे हनुमान जी भी कहते हैं, से 300 मीटर।",
+    answer: "500 m from Sangam, in Sector 2, Sangam camp area. It is also 50 m from Ganga ji and 300 m from Bade Hanuman ji Mandir, also called Lete Hanuman ji.",
+    answerHi: "संगम से 500 मीटर, सेक्टर 2, संगम क्षेत्र में। गंगा जी से 50 मीटर और बड़े हनुमान जी मंदिर, जिन्हें लेटे हनुमान जी भी कहते हैं, से 300 मीटर।",
   },
   {
     question: "Which tents can I book?",
@@ -139,7 +139,7 @@ export function lodgingJsonLd() {
     telephone: site.phone,
     email: site.email,
     image: site.ogImage,
-    description: "500 m from Sangam, 50 m from Ganga ji, and 300 m from Bade Hanuman ji Mandir (Lete Hanuman ji).",
+    description: "Sector 2, Sangam camp area, Prayagraj. 500 m from Sangam, 50 m from Ganga ji, and 300 m from Bade Hanuman ji Mandir (Lete Hanuman ji).",
     sameAs: [site.mapsUrl],
     hasMap: site.mapsUrl,
     geo: {
@@ -149,7 +149,7 @@ export function lodgingJsonLd() {
     },
     address: {
       "@type": "PostalAddress",
-      streetAddress: "500 m from Sangam, 50 m from Ganga ji, 300 m from Bade Hanuman ji Mandir",
+      streetAddress: "Sector 2, Sangam camp area",
       addressLocality: "Prayagraj",
       addressRegion: "Uttar Pradesh",
       addressCountry: "IN",

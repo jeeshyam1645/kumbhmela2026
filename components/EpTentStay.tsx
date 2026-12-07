@@ -5,6 +5,7 @@ import { useState } from "react";
 import { epTentPhotos } from "@/lib/media";
 import { EP_FAMILY_NAME, EP_SHARED_NAME, EP_SHARED_PRICE, whatsAppLink } from "@/lib/site";
 import { SoftImage } from "./SoftImage";
+import { StayHeader } from "./StayHeader";
 
 type OptionId = "shared" | "family";
 
@@ -38,9 +39,8 @@ export function EpTentStay({ initial, sharedPrice = EP_SHARED_PRICE }: { initial
 
   return (
     <article className="mx-auto max-w-5xl px-4 pt-28 pb-16">
-      <p className="text-sm text-saffron-dark">Magh Mela 2027 · Prayagraj</p>
-      <h1 className="mt-2 font-serif text-4xl md:text-5xl">EP Tent</h1>
-      <p className="mt-3 max-w-2xl text-ink/75">One tent, two ways to stay. The dormitory is a shared floor stay. The family option is the same tent with takht beds.</p>
+      <StayHeader eyebrow="Tent camp" eyebrowHi="टेंट कैंप" title="EP Tent" titleHi="ईपी टेंट" />
+      <p className="mt-4 max-w-2xl text-ink/75">One tent, two ways to stay. The dormitory is a shared floor stay. The family option is the same tent with takht beds.</p>
       <div className="mt-6 flex flex-wrap gap-2" role="tablist" aria-label="EP Tent options">
         {(Object.keys(priced) as OptionId[]).map((id) => (
           <button

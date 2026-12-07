@@ -6,7 +6,7 @@ import { pageMeta, site } from "@/lib/site";
 
 export const metadata = pageMeta(
   "संपर्क | माघ मेला 2027 टेंट बुकिंग",
-  "माघ मेला 2027 के टेंट के लिए बिना खाते पूछताछ भेजें। कॉल या व्हाट्सएप +91 99363 99677।",
+  "सेक्टर 2, संगम क्षेत्र में माघ मेला 2027 के टेंट के लिए बिना खाते पूछताछ भेजें। कॉल या व्हाट्सएप +91 99363 99677।",
   "/hi/contact",
 );
 
@@ -26,7 +26,7 @@ export default async function HindiContactPage({ searchParams }: { searchParams:
         <h2 className="font-serif text-2xl">हमसे बात करें</h2>
         <a className="block" href={`tel:${site.phone}`}>{site.phoneDisplay}</a>
         <a className="block" href={`mailto:${site.email}`}>{site.email}</a>
-        <p>प्रयागराज, उत्तर प्रदेश। संगम से 500 मीटर, गंगा जी से 50 मीटर, और बड़े हनुमान जी मंदिर (लेटे हनुमान जी) से 300 मीटर।</p>
+        <p>सेक्टर 2, संगम क्षेत्र, प्रयागराज, उत्तर प्रदेश। संगम से 500 मीटर, गंगा जी से 50 मीटर, और बड़े हनुमान जी मंदिर (लेटे हनुमान जी) से 300 मीटर।</p>
         <MapsLink className="inline-block font-semibold text-saffron-dark underline" />
         <CancellationSummary />
         <p className="text-ink/80">सात्विक भोजन, सुरक्षित परिसर, और पुरोहित की व्यवस्था ठहराव का हिस्सा हैं।</p>
