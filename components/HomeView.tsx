@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Landmark, MapPin, Waves } from "lucide-react";
+import { Landmark, MapPin, MapPinned, Waves } from "lucide-react";
 import type { CampRecord, PujaRecord } from "@/lib/queries";
 import { bathingDates, bathingDatesNote, formatPrayagraj, guestFaqs, site, tentOffers, whatsAppLink } from "@/lib/site";
 import { cloudinaryUrl, swissCottageMedia } from "@/lib/media";
@@ -35,7 +35,7 @@ export function HomeView({ camps, live, pujas }: { camps: CampRecord[]; live: bo
           <p className="mb-3 text-sm text-orange-100">{t("Magh Mela 2027 · Prayagraj", "माघ मेला 2027 · प्रयागराज")}</p>
           <h1 className="max-w-3xl font-serif text-4xl leading-tight md:text-5xl">{t("Magh Mela 2027 tent booking in Prayagraj", "प्रयागराज में माघ मेला 2027 टेंट बुकिंग")}</h1>
           <p className="mt-3 max-w-3xl font-serif text-2xl text-white/90 md:text-3xl">{t("Your sanctuary at Sangam", "संगम तट पर आपका घर")}</p>
-          <p className="mt-4 max-w-xl text-lg text-white/85">{t("Swiss Cottage, Deluxe, and EP tents near Sangam, and a quiet place to rest after the holy dip.", "संगम के पास स्विस कॉटेज, डीलक्स और ईपी टेंट, और स्नान के बाद विश्राम के लिए एक शांत स्थान।")}</p>
+          <p className="mt-4 max-w-xl text-lg text-white/85">{t("Swiss Cottage, Deluxe, and EP tents in Sector 2, Sangam camp area, and a quiet place to rest after the holy dip.", "सेक्टर 2, संगम क्षेत्र में स्विस कॉटेज, डीलक्स और ईपी टेंट, और स्नान के बाद विश्राम के लिए एक शांत स्थान।")}</p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link className="btn-primary" href={`${localizedHref("/contact", lang)}#enquiry`}>{t("Send enquiry", "पूछताछ भेजें")}</Link>
             <a className="btn-wa" href={whatsAppLink(t("Namaste, I am interested in Magh Mela 2027 accommodation.", "नमस्ते, मुझे माघ मेला 2027 के आवास में रुचि है।"))} target="_blank" rel="noopener noreferrer">{t("Plan on WhatsApp", "व्हाट्सएप पर योजना")}</a>
@@ -46,6 +46,7 @@ export function HomeView({ camps, live, pujas }: { camps: CampRecord[]; live: bo
               { icon: MapPin, en: "500 m from Sangam", hi: "संगम से 500 मीटर" },
               { icon: Waves, en: "50 m from Ganga ji", hi: "गंगा जी से 50 मीटर" },
               { icon: Landmark, en: "300 m from Bade Hanuman ji Mandir (Lete Hanuman ji)", hi: "बड़े हनुमान जी से 300 मीटर" },
+              { icon: MapPinned, en: "Sector 2, Sangam camp area", hi: "सेक्टर 2, संगम क्षेत्र" },
             ].map((item) => (
               <li key={item.en} className="flex items-center gap-2 rounded-xl bg-black/45 px-3 py-2 text-sm text-white ring-1 ring-white/30 backdrop-blur-md">
                 <item.icon className="h-4 w-4 shrink-0 text-orange-100" aria-hidden="true" />
@@ -60,7 +61,7 @@ export function HomeView({ camps, live, pujas }: { camps: CampRecord[]; live: bo
         {[
           [t("Guarded compound", "सुरक्षित परिसर"), t("Staff on site, day and night", "दिन-रात स्टाफ")],
           [t("Local hosts", "स्थानीय मेजबान"), t("A Prayagraj family", "प्रयागराज का परिवार")],
-          [t("500 m from Sangam", "संगम से 500 मीटर"), t("Walk to the holy dip", "पवित्र स्नान के पास")],
+          [t("Sector 2, Sangam", "सेक्टर 2, संगम"), t("500 m from Sangam, Sangam camp area", "संगम से 500 मीटर, संगम क्षेत्र")],
         ].map(([title, text]) => (
           <div key={title} className="card p-5">
             <h2 className="font-serif text-xl">{title}</h2>

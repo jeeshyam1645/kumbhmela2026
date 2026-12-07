@@ -51,6 +51,7 @@ export function CampList({ camps, live }: { camps: CampRecord[]; live: boolean }
                 </h2>
               </div>
               <p className="text-sm text-ink/70">{lang === "hi" && camp.descriptionHi ? camp.descriptionHi : camp.descriptionEn}</p>
+              <p className="text-sm text-ink/70">{t("Sector 2, Sangam camp area", "सेक्टर 2, संगम क्षेत्र")}</p>
               <p className="text-xs uppercase tracking-wide text-ink/75">{camp.capacity}</p>
               {price && <p className="text-sm font-semibold text-saffron-dark">{price}</p>}
               {live && camp.id > 0 && !family ? <CallbackForm camp={camp} /> : (
