@@ -36,6 +36,7 @@ export function CampList({ camps, live }: { camps: CampRecord[]; live: boolean }
         const title = lang === "hi" && camp.nameHi ? camp.nameHi : camp.nameEn;
         const family = camp.nameEn === EP_FAMILY_NAME || camp.nameEn.toLowerCase().includes("family");
         const price = priceLabel(camp);
+        const kalpvasTent = /swiss|ep tent|dorm/.test(camp.nameEn.toLowerCase());
         return (
           <article key={camp.id} className="card overflow-hidden">
             <SoftImage
@@ -51,7 +52,8 @@ export function CampList({ camps, live }: { camps: CampRecord[]; live: boolean }
                 </h2>
               </div>
               <p className="text-sm text-ink/70">{lang === "hi" && camp.descriptionHi ? camp.descriptionHi : camp.descriptionEn}</p>
-              <p className="text-sm text-ink/70">{t("Sector 2, Sangam camp area", "सेक्टर 2, संगम क्षेत्र")}</p>
+              <p className="text-sm text-ink/70">{t("Sector 2 · 1–2 day stays", "सेक्टर 2 · 1–2 दिन का ठहराव")}</p>
+              {kalpvasTent && <p className="text-sm text-ink/70">{t("Kalpvas: Sector 6 & 7 · 300 m from Ganga ji · close to Sangam", "कल्पवास: सेक्टर 6 और 7 · गंगा जी से 300 मीटर · संगम के समीप")}</p>}
               <p className="text-xs uppercase tracking-wide text-ink/75">{camp.capacity}</p>
               {price && <p className="text-sm font-semibold text-saffron-dark">{price}</p>}
               {live && camp.id > 0 && !family ? <CallbackForm camp={camp} /> : (

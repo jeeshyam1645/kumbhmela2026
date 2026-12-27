@@ -1,17 +1,15 @@
 "use client";
 
 import Link from "next/link";
-import { Landmark, MapPin, MapPinned, Waves } from "lucide-react";
+import { MapPinned, Waves } from "lucide-react";
 import { localizedHref } from "@/lib/locale";
 import { site } from "@/lib/site";
 import { MapsLink } from "./MapsLink";
 import { useT } from "./Language";
 
 const chips = [
-  { icon: MapPin, en: "500 m from Sangam", hi: "संगम से 500 मीटर" },
-  { icon: Waves, en: "50 m from Ganga ji", hi: "गंगा जी से 50 मीटर" },
-  { icon: Landmark, en: "300 m from Bade Hanuman ji", hi: "बड़े हनुमान जी से 300 मीटर" },
-  { icon: MapPinned, en: "Sector 2, Sangam camp area", hi: "सेक्टर 2, संगम क्षेत्र" },
+  { icon: MapPinned, en: "Short stays (1–2 days): Sector 2", hi: "छोटा ठहराव (1–2 दिन): सेक्टर 2" },
+  { icon: Waves, en: "Kalpvas: Sector 6 & 7 · 300 m from Ganga ji · Close to Sangam", hi: "कल्पवास: सेक्टर 6 और सेक्टर 7 · गंगा जी से 300 मीटर · संगम के समीप" },
 ] as const;
 
 export function StayHeader({

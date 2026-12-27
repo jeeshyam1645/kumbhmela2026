@@ -6,7 +6,7 @@ import { pageMeta, site } from "@/lib/site";
 
 export const metadata = pageMeta(
   "Contact | Magh Mela Stays",
-  "Enquire without an account for a Magh Mela 2027 camp in Sector 2, Sangam camp area. Call or WhatsApp +91 99363 99677.",
+  "Enquire without an account for a Magh Mela 2027 stay. Sector 2 is for 1–2 day stays. Kalpvas in EP and Swiss Cottage tents is in Sector 6 and Sector 7. Call or WhatsApp +91 99363 99677.",
   "/contact",
 );
 
@@ -26,7 +26,7 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
         <h2 className="font-serif text-2xl">Talk to us</h2>
         <a className="block" href={`tel:${site.phone}`}>{site.phoneDisplay}</a>
         <a className="block" href={`mailto:${site.email}`}>{site.email}</a>
-        <p>Sector 2, Sangam camp area, Prayagraj, Uttar Pradesh. 500 m from Sangam, 50 m from Ganga ji, and 300 m from Bade Hanuman ji Mandir (Lete Hanuman ji).</p>
+        <p>Prayagraj, Uttar Pradesh. Sector 2, Sangam camp area, is for 1–2 day stays, not full-month Kalpvas. Kalpvas in EP tents and Swiss Cottage tents is in Sector 6 and Sector 7, 300 m from Ganga ji and close to Sangam.</p>
         <MapsLink className="btn-ghost w-full" kind="open" />
         <MapsLink className="inline-block font-semibold text-saffron-dark underline" />
         <CancellationSummary />
