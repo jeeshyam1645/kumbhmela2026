@@ -2,11 +2,11 @@ import { CancellationSummary } from "@/components/CancellationSummary";
 import { EnquiryForm } from "@/components/EnquiryForm";
 import { GuestReviews } from "@/components/GuestReviews";
 import { MapsLink } from "@/components/MapsLink";
-import { pageMeta, site } from "@/lib/site";
+import { pageMeta, site, stayLocationCopy } from "@/lib/site";
 
 export const metadata = pageMeta(
   "Contact | Magh Mela Stays",
-  "Enquire without an account for a Magh Mela 2027 stay. Sector 2 is for 1–2 day stays. Kalpvas in EP and Swiss Cottage tents is in Sector 6 and Sector 7. Call or WhatsApp +91 99363 99677.",
+  "Enquire without an account for a Magh Mela 2027 stay. Sector 2 is already fully booked for longer stays, so new Sector 2 bookings are for 1–2 day stays. New Kalpvas bookings are in Sector 6 and Sector 7. Call or WhatsApp +91 99363 99677.",
   "/contact",
 );
 
@@ -26,7 +26,7 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
         <h2 className="font-serif text-2xl">Talk to us</h2>
         <a className="block" href={`tel:${site.phone}`}>{site.phoneDisplay}</a>
         <a className="block" href={`mailto:${site.email}`}>{site.email}</a>
-        <p>Prayagraj, Uttar Pradesh. Sector 2, Sangam camp area, is for 1–2 day stays, not full-month Kalpvas. Kalpvas in EP tents and Swiss Cottage tents is in Sector 6 and Sector 7, 300 m from Ganga ji and close to Sangam.</p>
+        <p>Prayagraj, Uttar Pradesh. {stayLocationCopy.reasonEn}</p>
         <MapsLink className="btn-ghost w-full" kind="open" />
         <MapsLink className="inline-block font-semibold text-saffron-dark underline" />
         <CancellationSummary />

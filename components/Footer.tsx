@@ -12,7 +12,7 @@ export function Footer() {
       <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 md:grid-cols-4">
         <div>
           <p className="font-serif text-xl">{t("Magh Mela 2027", "माघ मेला 2027")}</p>
-          <p className="mt-2 text-sm text-orange-100/80">{t("Sector 2 for 1–2 day stays. Kalpvas in Sector 6 and 7.", "1–2 दिन के ठहराव के लिए सेक्टर 2। कल्पवास सेक्टर 6 और 7 में।")}</p>
+          <p className="mt-2 text-sm text-orange-100/80">{t("New 1–2 day stays in Sector 2. New Kalpvas stays in Sector 6 and 7.", "सेक्टर 2 में नई 1–2 दिन की बुकिंग। सेक्टर 6 और 7 में नई कल्पवास बुकिंग।")}</p>
         </div>
         <div className="space-y-2 text-sm">
           <p className="font-semibold">{t("Visit", "देखें")}</p>
@@ -28,7 +28,7 @@ export function Footer() {
           <p className="font-semibold">{t("Contact", "संपर्क")}</p>
           <a className="block text-orange-100/80" href={`tel:${site.phone}`}>{site.phoneDisplay}</a>
           <a className="block text-orange-100/80" href={`mailto:${site.email}`}>{site.email}</a>
-          <p className="text-orange-100/80">{t("Sector 2 · 1–2 day stays", "सेक्टर 2 · 1–2 दिन का ठहराव")}</p>
+          <p className="text-orange-100/80">{t("Sector 2 · 1–2 day stays · longer stays fully booked", "सेक्टर 2 · 1–2 दिन का ठहराव · लंबे ठहराव भर चुके हैं")}</p>
           <p className="text-orange-100/80">{t("Sector 6 & 7 · Kalpvas · 300 m from Ganga ji · close to Sangam", "सेक्टर 6 और 7 · कल्पवास · गंगा जी से 300 मीटर · संगम के समीप")}</p>
           <MapsLink className="inline-block text-orange-100 underline" />
         </div>

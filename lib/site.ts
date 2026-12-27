@@ -36,6 +36,13 @@ export const tentOffers = [
 
 export const tentOptions = [...tentOffers.map((tent) => tent.name), "Not sure yet"];
 
+export const stayLocationCopy = {
+  reasonEn:
+    "Sector 2, Sangam camp area, is already fully booked for longer stays and full-month Kalpvas, so new bookings in Sector 2 are currently open only for 1–2 day short stays, which suit snan dates and brief visits. New full-month Kalpvas bookings are hosted in EP tents and Swiss Cottage tents in Sector 6 and Sector 7, 300 m from Ganga ji and close to Sangam. If you have already booked a longer stay, that booking is unchanged, and the team will confirm your plot when they call.",
+  reasonHi:
+    "सेक्टर 2 में पूरे माह के कल्पवास और लंबे ठहराव की सभी बुकिंग पहले ही भर चुकी हैं, इसलिए अब नई बुकिंग के लिए यहाँ केवल 1–2 दिन के ठहरने की सुविधा उपलब्ध है। पूरे माह के कल्पवास की नई बुकिंग के लिए सेक्टर 6 और सेक्टर 7 में ईपी टेंट और स्विस कॉटेज उपलब्ध हैं—गंगा जी से 300 मीटर और संगम के समीप। यदि आपने पहले से लंबा ठहराव बुक किया है, तो आपकी बुकिंग वैसी ही रहेगी, और टीम कॉल पर भूखंड की पुष्टि करेगी।",
+} as const;
+
 export const bathingDates = [
   { date: "2027-01-15", nameEn: "Makar Sankranti", nameHi: "मकर संक्रांति", importance: "high" },
   { date: "2027-01-22", nameEn: "Paush Purnima", nameHi: "पौष पूर्णिमा", importance: "high" },
@@ -60,14 +67,14 @@ export const guestFaqs = [
   {
     question: "Where is the camp?",
     questionHi: "शिविर कहाँ है?",
-    answer: "Sector 2, Sangam camp area, is for short stays of 1–2 days, not full-month Kalpvas. Kalpvas stays in EP tents and Swiss Cottage tents are in Sector 6 and Sector 7, 300 m from Ganga ji and close to Sangam. The exact plot is the one allotted by the Mela Adhikari.",
-    answerHi: "सेक्टर 2, संगम क्षेत्र, 1–2 दिन के छोटे ठहराव के लिए है, पूरे महीने के कल्पवास के लिए नहीं। ईपी टेंट और स्विस कॉटेज में कल्पवास सेक्टर 6 और सेक्टर 7 में है, गंगा जी से 300 मीटर और संगम के समीप। सटीक भूखंड मेला अधिकारी द्वारा आवंटित स्थान पर होता है।",
+    answer: stayLocationCopy.reasonEn + " The exact plot is the one allotted by the Mela Adhikari.",
+    answerHi: stayLocationCopy.reasonHi + " सटीक भूखंड मेला अधिकारी द्वारा आवंटित स्थान पर होता है।",
   },
   {
     question: "Where are short stays and Kalpvas stays?",
     questionHi: "छोटा ठहराव और कल्पवास कहाँ है?",
-    answer: "Short stays of 1–2 days are in Sector 2. Kalpvas stays in EP tents and Swiss Cottage tents are in Sector 6 and Sector 7, 300 m from Ganga ji and close to Sangam.",
-    answerHi: "1–2 दिन का ठहराव सेक्टर 2 में है। ईपी टेंट और स्विस कॉटेज में कल्पवास सेक्टर 6 और सेक्टर 7 में है, गंगा जी से 300 मीटर और संगम के समीप।",
+    answer: "New 1–2 day stays are in Sector 2, because longer stays and full-month Kalpvas there are already fully booked. New full-month Kalpvas stays in EP tents and Swiss Cottage tents are in Sector 6 and Sector 7, 300 m from Ganga ji and close to Sangam.",
+    answerHi: "नई 1–2 दिन की बुकिंग सेक्टर 2 में है, क्योंकि वहाँ लंबे ठहराव और पूरे माह के कल्पवास की बुकिंग पहले ही भर चुकी है। ईपी टेंट और स्विस कॉटेज में पूरे माह के कल्पवास की नई बुकिंग सेक्टर 6 और सेक्टर 7 में है, गंगा जी से 300 मीटर और संगम के समीप।",
   },
   {
     question: "Which tents can I book?",
@@ -139,7 +146,7 @@ export function lodgingJsonLd() {
     telephone: site.phone,
     email: site.email,
     image: site.ogImage,
-    description: "Sector 2, Sangam camp area, for 1–2 day stays. Kalpvas stays in EP tents and Swiss Cottage tents are in Sector 6 and Sector 7, 300 m from Ganga ji and close to Sangam.",
+    description: stayLocationCopy.reasonEn,
     sameAs: [site.mapsUrl],
     hasMap: site.mapsUrl,
     geo: {
@@ -149,7 +156,7 @@ export function lodgingJsonLd() {
     },
     address: {
       "@type": "PostalAddress",
-      streetAddress: "Sector 2 for 1–2 day stays; Sector 6 and Sector 7 for Kalpvas",
+      streetAddress: "Sector 2 for new 1–2 day stays; Sector 6 and Sector 7 for new Kalpvas stays",
       addressLocality: "Prayagraj",
       addressRegion: "Uttar Pradesh",
       addressCountry: "IN",

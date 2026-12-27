@@ -9,6 +9,7 @@ import { campAlt, campImageFallback, displayImage } from "@/lib/media";
 import { localizedHref } from "@/lib/locale";
 import { EP_FAMILY_NAME } from "@/lib/site";
 import { SoftImage } from "./SoftImage";
+import { StayLocations } from "./StayLocations";
 import { useToast } from "./Toast";
 import { useT } from "./Language";
 
@@ -52,8 +53,7 @@ export function CampList({ camps, live }: { camps: CampRecord[]; live: boolean }
                 </h2>
               </div>
               <p className="text-sm text-ink/70">{lang === "hi" && camp.descriptionHi ? camp.descriptionHi : camp.descriptionEn}</p>
-              <p className="text-sm text-ink/70">{t("Sector 2 · 1–2 day stays", "सेक्टर 2 · 1–2 दिन का ठहराव")}</p>
-              {kalpvasTent && <p className="text-sm text-ink/70">{t("Kalpvas: Sector 6 & 7 · 300 m from Ganga ji · close to Sangam", "कल्पवास: सेक्टर 6 और 7 · गंगा जी से 300 मीटर · संगम के समीप")}</p>}
+              <StayLocations variant="compact" kalpvas={kalpvasTent} />
               <p className="text-xs uppercase tracking-wide text-ink/75">{camp.capacity}</p>
               {price && <p className="text-sm font-semibold text-saffron-dark">{price}</p>}
               {live && camp.id > 0 && !family ? <CallbackForm camp={camp} /> : (

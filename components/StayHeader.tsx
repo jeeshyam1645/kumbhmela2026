@@ -1,16 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { MapPinned, Waves } from "lucide-react";
 import { localizedHref } from "@/lib/locale";
 import { site } from "@/lib/site";
 import { MapsLink } from "./MapsLink";
+import { StayLocations } from "./StayLocations";
 import { useT } from "./Language";
-
-const chips = [
-  { icon: MapPinned, en: "Short stays (1–2 days): Sector 2", hi: "छोटा ठहराव (1–2 दिन): सेक्टर 2" },
-  { icon: Waves, en: "Kalpvas: Sector 6 & 7 · 300 m from Ganga ji · Close to Sangam", hi: "कल्पवास: सेक्टर 6 और सेक्टर 7 · गंगा जी से 300 मीटर · संगम के समीप" },
-] as const;
 
 export function StayHeader({
   eyebrow,
@@ -31,17 +26,12 @@ export function StayHeader({
       </Link>
       <p className="mt-3 text-xs font-semibold uppercase tracking-[0.16em] text-saffron-dark">{t(eyebrow, eyebrowHi)}</p>
       <h1 className="mt-2 font-serif text-4xl leading-tight md:text-5xl">{t(title, titleHi)}</h1>
-      <ul className="mt-4 flex flex-wrap gap-2">
-        {chips.map((chip) => (
-          <li key={chip.en} className="inline-flex max-w-full items-center gap-1.5 rounded-full border border-line bg-soft px-3 py-1.5 text-sm text-ink">
-            <chip.icon className="h-4 w-4 shrink-0 text-saffron-dark" aria-hidden="true" />
-            <span>{t(chip.en, chip.hi)}</span>
-          </li>
-        ))}
-        <li className="inline-flex max-w-full items-center rounded-full border border-line bg-paper px-3 py-1.5 text-sm font-medium text-ink">
-          {t("Direct from the camp owner", "सीधे शिविर मालिक से")}
-        </li>
-      </ul>
+      <div className="mt-4 max-w-xl">
+        <StayLocations variant="compact" />
+      </div>
+      <p className="mt-3 inline-flex max-w-full items-center rounded-full border border-line bg-paper px-3 py-1.5 text-sm font-medium text-ink">
+        {t("Direct from the camp owner", "सीधे शिविर मालिक से")}
+      </p>
       <p className="mt-4 text-sm text-ink/75">
         {t("Hosted by", "मेजबान")} {site.name}
         <span className="text-ink/60"> · {t("Family-run, book direct", "परिवार द्वारा, सीधे बुक करें")}</span>

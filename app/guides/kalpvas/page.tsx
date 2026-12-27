@@ -1,10 +1,10 @@
 import Link from "next/link";
 import { GuideCta, GuideFaqs } from "@/components/GuideExtras";
-import { pageMeta } from "@/lib/site";
+import { pageMeta, stayLocationCopy } from "@/lib/site";
 
 export const metadata = pageMeta(
   "Kalpvas at Magh Mela 2027",
-  "Kalpvas at Prayagraj is the month of simple living. Hindustan Times reported that it begins on Paush Purnima, 22 January 2027. EP and Swiss Cottage Kalpvas stays are in Sector 6 and Sector 7, 300 m from Ganga ji and close to Sangam.",
+  "Kalpvas at Prayagraj is the month of simple living. Hindustan Times reported that it begins on Paush Purnima, 22 January 2027. New EP and Swiss Cottage Kalpvas bookings are in Sector 6 and Sector 7, 300 m from Ganga ji and close to Sangam.",
   "/guides/kalpvas",
 );
 
@@ -19,7 +19,7 @@ const faqs = [
   },
   {
     question: "Can I stay the whole month?",
-    answer: "Send the enquiry with 22 January as check-in, or whatever date your vow starts, and 6 March or your own last day as check-out. Full-month Kalpvas in EP tents and Swiss Cottage tents is in Sector 6 and Sector 7, not Sector 2. The shared EP tent is a floor stay with a gadda, pillow, and blanket. The family tent has takht beds. Satvik meals are included with a stay.",
+    answer: "Send the enquiry with 22 January as check-in, or whatever date your vow starts, and 6 March or your own last day as check-out. Sector 2 is already fully booked for longer stays and full-month Kalpvas, so new full-month Kalpvas bookings in EP tents and Swiss Cottage tents are hosted in Sector 6 and Sector 7. If you have already booked a longer stay, that booking is unchanged. The shared EP tent is a floor stay with a gadda, pillow, and blanket. The family tent has takht beds. Satvik meals are included with a stay.",
   },
 ];
 
@@ -37,7 +37,7 @@ export default function KalpvasGuidePage() {
 
       <h2 className="mt-10 font-serif text-3xl">What a camp stay can cover</h2>
       <p className="mt-3 text-ink/75">
-        Full-month Kalpvas stays in EP tents and Swiss Cottage tents are in Sector 6 and Sector 7, 300 m from Ganga ji and close to Sangam. Sector 2 is for short stays of 1–2 days, and there is no space there for full-month Kalpvas. A stay includes satvik meals, bedding for the January cold, and a guarded compound with staff on site. The shared EP tent is a floor stay: gadda, pillow, and blanket, and no beds. The family EP tent is the whole tent with takht beds. The Swiss Cottage has an attached bathroom for 2–3 guests. The Deluxe Tent has twin beds and a shared bathroom for 2 guests.
+        {stayLocationCopy.reasonEn} A stay includes satvik meals, bedding for the January cold, and a guarded compound with staff on site. The shared EP tent is a floor stay: gadda, pillow, and blanket, and no beds. The family EP tent is the whole tent with takht beds. The Swiss Cottage has an attached bathroom for 2–3 guests. The Deluxe Tent has twin beds and a shared bathroom for 2 guests.
       </p>
       <p className="mt-3 text-ink/75">
         The camp does not publish a kalpvas rulebook. If your vow is stricter than a normal satvik meal, write that in the enquiry. The team aims to call within 2 hours.
@@ -45,7 +45,7 @@ export default function KalpvasGuidePage() {
 
       <h2 className="mt-10 font-serif text-3xl">A short visit is also fine</h2>
       <p className="mt-3 text-ink/75">
-        Most guests come for one bathing day, not the whole month. A 1–2 day stay is in Sector 2, Sangam camp area. The six reported snan days are on the <Link className="underline" href="/guides/magh-mela-2027-dates">dates page</Link>. Book the nights you need.
+        Most guests come for one bathing day, not the whole month. New 1–2 day stays remain open in Sector 2, Sangam camp area, for snan dates and brief visits. The six reported snan days are on the <Link className="underline" href="/guides/magh-mela-2027-dates">dates page</Link>. Book the nights you need.
       </p>
 
       <GuideCta note="For a month-long stay, send the full dates and how many people will keep the vow with you." />
