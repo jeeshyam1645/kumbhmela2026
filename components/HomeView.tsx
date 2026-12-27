@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { MapPin, MapPinned, Waves } from "lucide-react";
+import { MapPinned, Waves } from "lucide-react";
 import type { CampRecord, PujaRecord } from "@/lib/queries";
 import { bathingDates, bathingDatesNote, formatPrayagraj, guestFaqs, site, tentOffers, whatsAppLink } from "@/lib/site";
 import { cloudinaryUrl, swissCottageMedia } from "@/lib/media";
@@ -11,6 +11,7 @@ import { localizedHref } from "@/lib/locale";
 import { CampList } from "./CampList";
 import { GuestReviews } from "./GuestReviews";
 import { MapsLink } from "./MapsLink";
+import { StayLocations } from "./StayLocations";
 import { useT } from "./Language";
 
 export function HomeView({ camps, live, pujas }: { camps: CampRecord[]; live: boolean; pujas: PujaRecord[] }) {
@@ -35,7 +36,7 @@ export function HomeView({ camps, live, pujas }: { camps: CampRecord[]; live: bo
           <p className="mb-3 text-sm text-orange-100">{t("Magh Mela 2027 · Prayagraj", "माघ मेला 2027 · प्रयागराज")}</p>
           <h1 className="max-w-3xl font-serif text-4xl leading-tight md:text-5xl">{t("Magh Mela 2027 tent booking in Prayagraj", "प्रयागराज में माघ मेला 2027 टेंट बुकिंग")}</h1>
           <p className="mt-3 max-w-3xl font-serif text-2xl text-white/90 md:text-3xl">{t("Your sanctuary at Sangam", "संगम तट पर आपका घर")}</p>
-          <p className="mt-4 max-w-xl text-lg text-white/85">{t("Sector 2 is for 1–2 day stays. Kalpvas in EP and Swiss Cottage tents is in Sector 6 and Sector 7, 300 m from Ganga ji and close to Sangam.", "सेक्टर 2, 1–2 दिन के ठहराव के लिए है। ईपी और स्विस कॉटेज में कल्पवास सेक्टर 6 और सेक्टर 7 में है, गंगा जी से 300 मीटर और संगम के समीप।")}</p>
+          <p className="mt-4 max-w-xl text-lg text-white/85">{t("1–2 day stays in Sector 2. Full-month Kalpvas in Sector 6 and Sector 7.", "सेक्टर 2 में 1–2 दिन का ठहराव। सेक्टर 6 और सेक्टर 7 में पूरे माह का कल्पवास।")}</p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link className="btn-primary" href={`${localizedHref("/contact", lang)}#enquiry`}>{t("Send enquiry", "पूछताछ भेजें")}</Link>
             <a className="btn-wa" href={whatsAppLink(t("Namaste, I am interested in Magh Mela 2027 accommodation.", "नमस्ते, मुझे माघ मेला 2027 के आवास में रुचि है।"))} target="_blank" rel="noopener noreferrer">{t("Plan on WhatsApp", "व्हाट्सएप पर योजना")}</a>
@@ -44,9 +45,7 @@ export function HomeView({ camps, live, pujas }: { camps: CampRecord[]; live: bo
           <ul className="mt-8 grid max-w-3xl grid-cols-1 gap-2 sm:grid-cols-2">
             {[
               { icon: MapPinned, en: "Sector 2 · 1–2 day stays", hi: "सेक्टर 2 · 1–2 दिन का ठहराव" },
-              { icon: MapPin, en: "Kalpvas: Sector 6 & 7", hi: "कल्पवास: सेक्टर 6 और 7" },
-              { icon: Waves, en: "300 m from Ganga ji", hi: "गंगा जी से 300 मीटर" },
-              { icon: MapPin, en: "Close to Sangam", hi: "संगम के समीप" },
+              { icon: Waves, en: "Kalpvas · Sector 6 & 7", hi: "कल्पवास · सेक्टर 6 और 7" },
             ].map((item) => (
               <li key={item.en} className="flex items-center gap-2 rounded-xl bg-black/45 px-3 py-2 text-sm text-white ring-1 ring-white/30 backdrop-blur-md">
                 <item.icon className="h-4 w-4 shrink-0 text-orange-100" aria-hidden="true" />
@@ -57,11 +56,13 @@ export function HomeView({ camps, live, pujas }: { camps: CampRecord[]; live: bo
         </div>
       </section>
 
-      <section className="mx-auto grid max-w-6xl gap-4 px-4 py-10 md:grid-cols-3">
+      <StayLocations />
+
+      <section className="mx-auto grid max-w-6xl gap-4 px-4 pb-10 md:grid-cols-3">
         {[
           [t("Guarded compound", "सुरक्षित परिसर"), t("Staff on site, day and night", "दिन-रात स्टाफ")],
           [t("Local hosts", "स्थानीय मेजबान"), t("A Prayagraj family", "प्रयागराज का परिवार")],
-          [t("Sector 2 and Sector 6 & 7", "सेक्टर 2 और सेक्टर 6 व 7"), t("1–2 day stays in Sector 2. Kalpvas in Sector 6 & 7, 300 m from Ganga ji, close to Sangam.", "सेक्टर 2 में 1–2 दिन का ठहराव। कल्पवास सेक्टर 6 और 7 में, गंगा जी से 300 मीटर, संगम के समीप।")],
+          [t("Satvik meals", "सात्विक भोजन"), t("Included with the stay", "ठहराव के साथ शामिल")],
         ].map(([title, text]) => (
           <div key={title} className="card p-5">
             <h2 className="font-serif text-xl">{title}</h2>

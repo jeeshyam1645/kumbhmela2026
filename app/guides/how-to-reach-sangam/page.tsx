@@ -1,11 +1,11 @@
 import Link from "next/link";
 import { MapsLink } from "@/components/MapsLink";
 import { GuideCta, GuideFaqs } from "@/components/GuideExtras";
-import { pageMeta, site } from "@/lib/site";
+import { pageMeta, site, stayLocationCopy } from "@/lib/site";
 
 export const metadata = pageMeta(
   "How to reach Sangam for Magh Mela 2027",
-  "Prayagraj airport and the railway stations listed by the Ministry of Tourism. Sector 2 is for 1–2 day stays. Kalpvas in EP and Swiss Cottage tents is in Sector 6 and Sector 7, 300 m from Ganga ji and close to Sangam.",
+  "Prayagraj airport and the railway stations listed by the Ministry of Tourism. Sector 2 is already fully booked for longer stays, so new Sector 2 bookings are for 1–2 day stays. New Kalpvas bookings are in Sector 6 and Sector 7, 300 m from Ganga ji and close to Sangam.",
   "/guides/how-to-reach-sangam",
 );
 
@@ -20,7 +20,7 @@ const faqs = [
   },
   {
     question: "Where exactly is the camp?",
-    answer: "Sector 2, Sangam camp area, is for 1–2 day stays. Kalpvas in EP tents and Swiss Cottage tents is in Sector 6 and Sector 7, 300 m from Ganga ji and close to Sangam. The exact plot is allotted by the Mela Adhikari. Call +91 99363 99677 when you enquire and the team will tell you the meeting point for your dates.",
+    answer: `${stayLocationCopy.reasonEn} The exact plot is allotted by the Mela Adhikari. Call +91 99363 99677 when you enquire and the team will tell you the meeting point for your dates.`,
   },
 ];
 
@@ -30,7 +30,7 @@ export default function ReachGuidePage() {
       <p className="text-sm text-saffron-dark">Magh Mela 2027 · Prayagraj</p>
       <h1 className="mt-2 font-serif text-4xl md:text-5xl">How to reach Sangam</h1>
       <p className="mt-4 text-ink/75">
-        The mela is at the Sangam in Prayagraj, where the Ganga and Yamuna meet. The Ministry of Tourism’s Incredible India page for Magh Mela 2027 names the airport and the main railway stations below. Sector 2, Sangam camp area, is for 1–2 day stays. Kalpvas in EP tents and Swiss Cottage tents is in Sector 6 and Sector 7, 300 m from Ganga ji and close to Sangam. The exact plot still depends on the Mela Adhikari’s allotment, so the meeting point is confirmed when you enquire.
+        The mela is at the Sangam in Prayagraj, where the Ganga and Yamuna meet. The Ministry of Tourism’s Incredible India page for Magh Mela 2027 names the airport and the main railway stations below. {stayLocationCopy.reasonEn} The exact plot still depends on the Mela Adhikari’s allotment, so the meeting point is confirmed when you enquire.
       </p>
 
       <h2 className="mt-10 font-serif text-3xl">By train</h2>
@@ -53,7 +53,7 @@ export default function ReachGuidePage() {
 
       <h2 className="mt-10 font-serif text-3xl">From the city to the camp</h2>
       <p className="mt-3 text-ink/75">
-        Sector 2, Sangam camp area, is for 1–2 day stays. Kalpvas in EP tents and Swiss Cottage tents is in Sector 6 and Sector 7, 300 m from Ganga ji and close to Sangam. Staff are on site in a guarded compound. Call {site.phoneDisplay} or send the enquiry form with your arrival point. The team aims to call within 2 hours. You do not need an account.{" "}
+        {stayLocationCopy.reasonEn} Staff are on site in a guarded compound. Call {site.phoneDisplay} or send the enquiry form with your arrival point. The team aims to call within 2 hours. You do not need an account.{" "}
         <MapsLink className="font-semibold text-saffron-dark underline" />
       </p>
 

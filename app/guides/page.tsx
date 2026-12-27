@@ -26,7 +26,7 @@ const guides = [
   {
     href: "/guides/kalpvas",
     title: "Kalpvas",
-    text: "The month of simple living that news reports say begins on Paush Purnima. EP and Swiss Cottage Kalpvas stays are in Sector 6 and Sector 7.",
+    text: "The month of simple living that news reports say begins on Paush Purnima. New EP and Swiss Cottage Kalpvas bookings are in Sector 6 and Sector 7.",
   },
 ];
 

@@ -2,11 +2,11 @@ import { CancellationSummary } from "@/components/CancellationSummary";
 import { EnquiryForm } from "@/components/EnquiryForm";
 import { GuestReviews } from "@/components/GuestReviews";
 import { MapsLink } from "@/components/MapsLink";
-import { pageMeta, site } from "@/lib/site";
+import { pageMeta, site, stayLocationCopy } from "@/lib/site";
 
 export const metadata = pageMeta(
   "संपर्क | माघ मेला 2027 टेंट बुकिंग",
-  "माघ मेला 2027 के ठहराव के लिए बिना खाते पूछताछ भेजें। सेक्टर 2, 1–2 दिन के ठहराव के लिए है। ईपी और स्विस कॉटेज में कल्पवास सेक्टर 6 और सेक्टर 7 में है। कॉल या व्हाट्सएप +91 99363 99677।",
+  "माघ मेला 2027 के ठहराव के लिए बिना खाते पूछताछ भेजें। सेक्टर 2 में लंबे ठहराव की बुकिंग भर चुकी है, इसलिए नई बुकिंग 1–2 दिन के ठहराव के लिए है। नई कल्पवास बुकिंग सेक्टर 6 और सेक्टर 7 में है। कॉल या व्हाट्सएप +91 99363 99677।",
   "/hi/contact",
 );
 
@@ -26,7 +26,7 @@ export default async function HindiContactPage({ searchParams }: { searchParams:
         <h2 className="font-serif text-2xl">हमसे बात करें</h2>
         <a className="block" href={`tel:${site.phone}`}>{site.phoneDisplay}</a>
         <a className="block" href={`mailto:${site.email}`}>{site.email}</a>
-        <p>प्रयागराज, उत्तर प्रदेश। सेक्टर 2, संगम क्षेत्र, 1–2 दिन के ठहराव के लिए है, पूरे महीने के कल्पवास के लिए नहीं। ईपी टेंट और स्विस कॉटेज में कल्पवास सेक्टर 6 और सेक्टर 7 में है, गंगा जी से 300 मीटर और संगम के समीप।</p>
+        <p>प्रयागराज, उत्तर प्रदेश। {stayLocationCopy.reasonHi}</p>
         <MapsLink className="btn-ghost w-full" kind="open" />
         <MapsLink className="inline-block font-semibold text-saffron-dark underline" />
         <CancellationSummary />

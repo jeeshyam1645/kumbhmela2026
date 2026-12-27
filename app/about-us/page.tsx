@@ -1,10 +1,10 @@
 import { MapsLink } from "@/components/MapsLink";
 import { cloudinaryUrl } from "@/lib/media";
-import { pageMeta } from "@/lib/site";
+import { pageMeta, stayLocationCopy } from "@/lib/site";
 
 export const metadata = pageMeta(
   "About Us | Magh Mela Stays, Prayagraj 2027",
-  "Magh Mela 2027 tent stays. Sector 2 is for 1–2 day stays. Kalpvas in EP and Swiss Cottage tents is in Sector 6 and Sector 7, 300 m from Ganga ji and close to Sangam. Hosted by a Prayagraj family, including Acharya Rajendra Mishra.",
+  "Magh Mela 2027 tent stays. Sector 2 is already fully booked for longer stays, so new Sector 2 bookings are for 1–2 day stays. New Kalpvas bookings are in Sector 6 and Sector 7, 300 m from Ganga ji and close to Sangam. Hosted by a Prayagraj family, including Acharya Rajendra Mishra.",
   "/about-us",
 );
 
@@ -17,7 +17,7 @@ export default function AboutPage() {
   return (
     <div className="mx-auto max-w-5xl px-4 pt-28 pb-16">
       <h1 className="text-center font-serif text-5xl">Atithi Devo Bhava</h1>
-      <p className="mx-auto mt-4 max-w-2xl text-center text-lg text-ink/70">Tent and camp stays for Magh Mela 2027, 15 January – 6 March. Sector 2, Sangam camp area, is for short stays of 1–2 days, not full-month Kalpvas. Kalpvas stays in EP tents and Swiss Cottage tents are in Sector 6 and Sector 7, 300 m from Ganga ji and close to Sangam. A Prayagraj family hosts pilgrims, with bedding for the January cold and a guarded compound.</p>
+      <p className="mx-auto mt-4 max-w-2xl text-center text-lg text-ink/70">Tent and camp stays for Magh Mela 2027, 15 January – 6 March. {stayLocationCopy.reasonEn} A Prayagraj family hosts pilgrims, with bedding for the January cold and a guarded compound.</p>
       <p className="mt-3 text-center"><MapsLink className="text-sm font-semibold text-saffron-dark underline" /></p>
       <div className="mt-10 grid gap-8 md:grid-cols-2">
         <div>

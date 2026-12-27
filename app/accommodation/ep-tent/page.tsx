@@ -3,7 +3,7 @@ import { epTentPhotos } from "@/lib/media";
 import { listCamps } from "@/lib/queries";
 import { EP_SHARED_NAME, EP_SHARED_PRICE, pageMeta, site } from "@/lib/site";
 
-const description = "EP tent for Magh Mela 2027: a shared floor dormitory or the whole tent for one family. Sector 2 is for 1–2 day stays. Kalpvas is in Sector 6 and Sector 7, 300 m from Ganga ji and close to Sangam.";
+const description = "EP tent for Magh Mela 2027: a shared floor dormitory or the whole tent for one family. New 1–2 day stays are in Sector 2. New Kalpvas stays are in Sector 6 and Sector 7, 300 m from Ganga ji and close to Sangam.";
 const image = `${site.url}${epTentPhotos.sharedExterior.webp}`;
 
 export const metadata = pageMeta("EP Tent | Magh Mela Stays", description, "/accommodation/ep-tent", image);
