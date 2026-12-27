@@ -27,6 +27,7 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
         <a className="block" href={`tel:${site.phone}`}>{site.phoneDisplay}</a>
         <a className="block" href={`mailto:${site.email}`}>{site.email}</a>
         <p>Sector 2, Sangam camp area, Prayagraj, Uttar Pradesh. 500 m from Sangam, 50 m from Ganga ji, and 300 m from Bade Hanuman ji Mandir (Lete Hanuman ji).</p>
+        <MapsLink className="btn-ghost w-full" kind="open" />
         <MapsLink className="inline-block font-semibold text-saffron-dark underline" />
         <CancellationSummary />
         <p className="text-ink/80">Satvik meals, guarded compound, and purohit arrangements are part of the stay.</p>

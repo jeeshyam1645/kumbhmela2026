@@ -27,6 +27,7 @@ export default async function HindiContactPage({ searchParams }: { searchParams:
         <a className="block" href={`tel:${site.phone}`}>{site.phoneDisplay}</a>
         <a className="block" href={`mailto:${site.email}`}>{site.email}</a>
         <p>सेक्टर 2, संगम क्षेत्र, प्रयागराज, उत्तर प्रदेश। संगम से 500 मीटर, गंगा जी से 50 मीटर, और बड़े हनुमान जी मंदिर (लेटे हनुमान जी) से 300 मीटर।</p>
+        <MapsLink className="btn-ghost w-full" kind="open" />
         <MapsLink className="inline-block font-semibold text-saffron-dark underline" />
         <CancellationSummary />
         <p className="text-ink/80">सात्विक भोजन, सुरक्षित परिसर, और पुरोहित की व्यवस्था ठहराव का हिस्सा हैं।</p>
