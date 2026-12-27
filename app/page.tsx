@@ -5,7 +5,7 @@ import { eventJsonLd, faqJsonLd, lodgingJsonLd, pageMeta } from "@/lib/site";
 
 export const metadata = pageMeta(
   "Magh Mela 2027 Tent Booking in Prayagraj near Sangam",
-  "Book Swiss Cottage, Deluxe, and EP tents for Magh Mela 2027 in Sector 2, Sangam camp area, Prayagraj. 500 m from Sangam, 50 m from Ganga ji, and 300 m from Bade Hanuman ji Mandir.",
+  "Book Magh Mela 2027 tents in Prayagraj. Sector 2 is for 1–2 day stays. Kalpvas in EP and Swiss Cottage tents is in Sector 6 and Sector 7, 300 m from Ganga ji and close to Sangam.",
   "/",
 );
 

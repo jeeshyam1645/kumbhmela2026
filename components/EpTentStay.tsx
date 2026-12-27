@@ -6,6 +6,7 @@ import { epTentPhotos } from "@/lib/media";
 import { EP_FAMILY_NAME, EP_SHARED_NAME, EP_SHARED_PRICE, whatsAppLink } from "@/lib/site";
 import { SoftImage } from "./SoftImage";
 import { StayHeader } from "./StayHeader";
+import { useT } from "./Language";
 
 type OptionId = "shared" | "family";
 
@@ -29,6 +30,7 @@ const options = {
 };
 
 export function EpTentStay({ initial, sharedPrice = EP_SHARED_PRICE }: { initial: OptionId; sharedPrice?: number }) {
+  const { t } = useT();
   const [option, setOption] = useState<OptionId>(initial);
   const priced = {
     ...options,
@@ -40,7 +42,7 @@ export function EpTentStay({ initial, sharedPrice = EP_SHARED_PRICE }: { initial
   return (
     <article className="mx-auto max-w-5xl px-4 pt-28 pb-16">
       <StayHeader eyebrow="Tent camp" eyebrowHi="टेंट कैंप" title="EP Tent" titleHi="ईपी टेंट" />
-      <p className="mt-4 max-w-2xl text-ink/75">One tent, two ways to stay. The dormitory is a shared floor stay. The family option is the same tent with takht beds.</p>
+      <p className="mt-4 max-w-2xl text-ink/75">{t("One tent, two ways to stay. The dormitory is a shared floor stay. The family option is the same tent with takht beds. Short stays of 1–2 days are in Sector 2. Kalpvas stays are in Sector 6 and Sector 7, 300 m from Ganga ji and close to Sangam.", "एक टेंट, ठहरने के दो तरीके। शयनगृह साझा फर्श ठहराव है। परिवार विकल्प वही टेंट तख्त के साथ है। 1–2 दिन का ठहराव सेक्टर 2 में है। कल्पवास सेक्टर 6 और सेक्टर 7 में है, गंगा जी से 300 मीटर और संगम के समीप।")}</p>
       <div className="mt-6 flex flex-wrap gap-2" role="tablist" aria-label="EP Tent options">
         {(Object.keys(priced) as OptionId[]).map((id) => (
           <button

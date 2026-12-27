@@ -6,7 +6,7 @@ import { swissCottageMedia } from "@/lib/media";
 import { pageMeta, site, whatsAppLink } from "@/lib/site";
 
 const image = `${site.url}${swissCottageMedia.image}`;
-const description = "Swiss Cottage tent with an attached bathroom in Sector 2, Sangam camp area, Prayagraj. 500 m from Sangam for Magh Mela 2027.";
+const description = "Swiss Cottage tent with an attached bathroom for Magh Mela 2027. Sector 2 is for 1–2 day stays. Kalpvas is in Sector 6 and Sector 7, 300 m from Ganga ji and close to Sangam.";
 
 export const metadata = pageMeta("Swiss Cottage | Magh Mela Stays", description, "/accommodation/swiss-cottage", image);
 
@@ -31,7 +31,7 @@ export default function SwissCottagePage() {
     <article className="mx-auto max-w-5xl px-4 pt-28 pb-16">
       <JsonLd data={jsonLd} />
       <StayHeader eyebrow="Tent camp" eyebrowHi="टेंट कैंप" title="Swiss Cottage" titleHi="स्विस कॉटेज" />
-      <p className="mt-4 max-w-2xl text-ink/75">A tent for two or three guests, with an attached bathroom. The quote is confirmed on a call.</p>
+      <p className="mt-4 max-w-2xl text-ink/75">A tent for two or three guests, with an attached bathroom. Short stays of 1–2 days are in Sector 2. Kalpvas stays are in Sector 6 and Sector 7, 300 m from Ganga ji and close to Sangam. The quote is confirmed on a call.</p>
       <div className="mt-8 grid gap-3 sm:grid-cols-2">
         {swissCottageMedia.photos.map((photo, index) => (
           <div key={photo.webp} className={`relative aspect-[4/3] overflow-hidden rounded-2xl bg-soft ${index === 0 ? "sm:col-span-2" : ""}`}>

@@ -17,7 +17,7 @@ const serif = Lora({ subsets: ["latin"], weight: ["400", "600", "700"], style: [
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: "Magh Mela 2027 Tent Booking in Prayagraj near Sangam",
-  description: "Book Swiss Cottage, Deluxe, and EP tents for Magh Mela 2027 in Sector 2, Sangam camp area, Prayagraj. 500 m from Sangam, 50 m from Ganga ji, and 300 m from Bade Hanuman ji Mandir.",
+  description: "Book Magh Mela 2027 tents in Prayagraj. Sector 2 is for 1–2 day stays. Kalpvas in EP and Swiss Cottage tents is in Sector 6 and Sector 7, 300 m from Ganga ji and close to Sangam.",
   openGraph: {
     url: site.url,
     siteName: site.name,
