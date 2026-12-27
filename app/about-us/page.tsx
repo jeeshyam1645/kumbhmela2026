@@ -1,3 +1,4 @@
+import { MapsLink } from "@/components/MapsLink";
 import { cloudinaryUrl } from "@/lib/media";
 import { pageMeta } from "@/lib/site";
 
@@ -17,6 +18,7 @@ export default function AboutPage() {
     <div className="mx-auto max-w-5xl px-4 pt-28 pb-16">
       <h1 className="text-center font-serif text-5xl">Atithi Devo Bhava</h1>
       <p className="mx-auto mt-4 max-w-2xl text-center text-lg text-ink/70">Tent and camp stays for Magh Mela 2027, 15 January – 6 March, in Sector 2, Sangam camp area. The camp is 500 m from Sangam, 50 m from Ganga ji, and 300 m from Bade Hanuman ji Mandir (Lete Hanuman ji). A Prayagraj family hosts pilgrims, with bedding for the January cold and a guarded compound.</p>
+      <p className="mt-3 text-center"><MapsLink className="text-sm font-semibold text-saffron-dark underline" /></p>
       <div className="mt-10 grid gap-8 md:grid-cols-2">
         <div>
           <h2 className="font-serif text-3xl text-saffron-dark">Years of service</h2>

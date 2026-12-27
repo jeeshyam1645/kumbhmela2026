@@ -16,7 +16,7 @@ export const site = {
   whatsapp: "919936399677",
   email: "maghmelastays@gmail.com",
   ogImage: "https://maghmelastays.in/og-image.jpg",
-  mapsUrl: "https://www.google.com/maps/search/?api=1&query=Magh+Mela+Stays+near+Sangam+Prayagraj",
+  mapsUrl: "https://maps.app.goo.gl/JJhG45QCDnnVF4BZ7",
 };
 
 export const tentOffers = [
