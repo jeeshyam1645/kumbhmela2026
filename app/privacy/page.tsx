@@ -2,7 +2,7 @@ import { pageMeta, site } from "@/lib/site";
 
 export const metadata = pageMeta(
   "Privacy Policy | Magh Mela Stays",
-  "How Magh Mela Stays uses your name, phone number, and enquiry details.",
+  "How Magh Mela Stays uses your email, phone number, and enquiry details.",
   "/privacy",
 );
 
@@ -12,7 +12,7 @@ export default function PrivacyPage() {
       <h1 className="font-serif text-4xl">Privacy policy</h1>
       <p className="text-sm text-ink/80">Last updated: December 2024</p>
       <h2 className="mt-8 font-serif text-2xl">1. Information we collect</h2>
-      <p>When you enquire or create an account we collect your name, mobile number, dates, guest count, tent preference, and any ritual request you write.</p>
+      <p>When you enquire we collect your email, mobile number, dates, guest count, tent preference, and any ritual request you write. An account also stores the name you sign in with.</p>
       <h2 className="mt-8 font-serif text-2xl">2. How we use it</h2>
       <p>We use it to call you about availability, confirm a stay, arrange a ritual, and send booking updates. We do not sell the information.</p>
       <h2 className="mt-8 font-serif text-2xl">3. Who sees it</h2>

@@ -48,9 +48,9 @@ export async function POST(request: Request) {
       const [row] = await db
         .insert(enquiries)
         .values({
-          name: data.name,
+          name: data.name?.trim() || "Guest",
           phone: data.mobile,
-          email: data.email || null,
+          email: data.email,
           message: data.message || null,
           tentType: data.tentType || null,
           checkIn: data.checkIn || null,
@@ -97,11 +97,10 @@ async function sendEnquiryEmail(data: z.infer<typeof schema>): Promise<boolean> 
     body: JSON.stringify({
       from: process.env.RESEND_FROM || "Magh Mela <onboarding@resend.dev>",
       to: [process.env.ENQUIRY_TO || "maghmelastays@gmail.com"],
-      subject: `New Inquiry from ${data.name}`,
+      subject: `New Inquiry from ${data.email}`,
       text: [
-        `Name: ${data.name}`,
         `Mobile: ${data.mobile}`,
-        `Email: ${data.email || "-"}`,
+        `Email: ${data.email}`,
         `Tent: ${data.tentType || "-"}`,
         `Check-in: ${data.checkIn || "-"}`,
         `Check-out: ${data.checkOut || "-"}`,

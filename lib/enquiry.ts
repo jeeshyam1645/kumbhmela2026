@@ -2,9 +2,9 @@ import { z } from "zod";
 
 export const enquirySchema = z
   .object({
-    name: z.string().trim().min(2).max(80),
+    name: z.string().trim().max(80).optional().or(z.literal("")),
     mobile: z.string().trim().min(10).max(20),
-    email: z.string().trim().email().max(200).optional().or(z.literal("")),
+    email: z.string().trim().email().max(200),
     message: z.string().trim().max(2000).optional().or(z.literal("")),
     tentType: z.string().trim().min(1).max(80),
     checkIn: z.string().trim().max(20).optional().or(z.literal("")),

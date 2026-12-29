@@ -17,8 +17,8 @@ export function EnquiryForm({ defaultTent = "", defaultNote = "" }: { defaultTen
   const { t } = useT();
   const router = useRouter();
   const [form, setForm] = useState({
-    name: "",
     mobile: "",
+    email: "",
     tentType: tentOptions.includes(normalizeTent(defaultTent) as (typeof tentOptions)[number]) ? normalizeTent(defaultTent) : "",
     checkIn: "",
     checkOut: "",
@@ -40,8 +40,8 @@ export function EnquiryForm({ defaultTent = "", defaultNote = "" }: { defaultTen
 
   const message = [
     "Namaste, I would like to enquire about a Magh Mela 2027 stay.",
-    `Name: ${form.name}`,
     `Phone: +91 ${form.mobile}`,
+    `Email: ${form.email}`,
     `Tent: ${form.tentType}`,
     `Check-in: ${form.checkIn}`,
     `Check-out: ${form.checkOut}`,
@@ -56,6 +56,12 @@ export function EnquiryForm({ defaultTent = "", defaultNote = "" }: { defaultTen
   async function onSubmit(event: React.FormEvent) {
     event.preventDefault();
     setError("");
+    if (!form.email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) {
+      const text = t("Please enter a valid email address.", "कृपया सही ईमेल पता लिखें।");
+      setError(text);
+      toast(text, "err");
+      return;
+    }
     if (form.checkIn && form.checkOut && form.checkOut <= form.checkIn) {
       const text = t("Check-out must be after check-in.", "चेक-आउट चेक-इन के बाद होना चाहिए।");
       setError(text);
@@ -68,8 +74,8 @@ export function EnquiryForm({ defaultTent = "", defaultNote = "" }: { defaultTen
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        name: form.name,
         mobile: `+91${form.mobile}`,
+        email: form.email.trim(),
         tentType: form.tentType,
         checkIn: form.checkIn,
         checkOut: form.checkOut,
@@ -94,18 +100,18 @@ export function EnquiryForm({ defaultTent = "", defaultNote = "" }: { defaultTen
     const value = form.tentType === EP_SHARED_NAME && nights >= 1 ? EP_SHARED_PRICE * guests * nights : undefined;
     trackEvent("generate_lead", { tent: form.tentType, guests, currency: "INR", value });
     toast(t("Enquiry sent.", "पूछताछ भेज दी गई।"), "ok");
-    router.push(`/thank-you?name=${encodeURIComponent(form.name)}`);
+    router.push("/thank-you");
   }
 
   return (
     <form onSubmit={onSubmit} className="space-y-4">
       <p className="text-sm text-ink/70">{t("No account needed. Send this form or continue on WhatsApp.", "खाते की ज़रूरत नहीं। फ़ॉर्म भेजें या व्हाट्सएप करें।")}</p>
       <div className="grid gap-4 sm:grid-cols-2">
-        <label className="block text-sm">{t("Name", "नाम")}
-          <input className="field mt-1" required minLength={2} value={form.name} onChange={(e) => set("name", e.target.value)} />
-        </label>
         <label className="block text-sm">{t("Mobile", "मोबाइल")}
           <input className="field mt-1" required minLength={10} inputMode="tel" value={form.mobile} onChange={(e) => set("mobile", e.target.value)} placeholder="9876543210" />
+        </label>
+        <label className="block text-sm">{t("Email", "ईमेल")}
+          <input className="field mt-1" type="email" required autoComplete="email" value={form.email} onChange={(e) => set("email", e.target.value)} />
         </label>
         <label className="block text-sm">{t("Tent", "टेंट")}
           <select className="field mt-1" required value={form.tentType} onChange={(e) => set("tentType", e.target.value)}>
@@ -139,7 +145,13 @@ export function EnquiryForm({ defaultTent = "", defaultNote = "" }: { defaultTen
         <button className="btn-primary flex-1" disabled={pending} type="submit">{pending ? t("Sending…", "भेज रहे हैं…") : t("Send enquiry", "पूछताछ भेजें")}</button>
         <a className="btn-wa flex-1" href={whatsAppLink(message)} target="_blank" rel="noopener noreferrer">{t("WhatsApp these details", "ये विवरण व्हाट्सएप करें")}</a>
       </div>
-      <p className="text-xs text-ink/75">{t("Or call", "या कॉल करें")} {site.phoneDisplay}</p>
+      <p className="text-sm text-ink/75">
+        {t("For a quicker resolution, please call us or send a WhatsApp message", "जल्दी समाधान के लिए कृपया हमें कॉल करें या WhatsApp संदेश भेजें")}
+        {": "}
+        <a className="font-semibold text-saffron-dark underline" href={`tel:${site.phone}`}>{site.phoneDisplay}</a>
+        {" · "}
+        <a className="font-semibold text-saffron-dark underline" href={whatsAppLink(t("Namaste, I would like a quicker reply about a Magh Mela 2027 stay.", "नमस्ते, मुझे माघ मेला 2027 के ठहराव पर जल्दी उत्तर चाहिए।"))} target="_blank" rel="noopener noreferrer">WhatsApp</a>
+      </p>
     </form>
   );
 }

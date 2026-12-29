@@ -61,8 +61,8 @@ export const guestFaqs = [
   {
     question: "Do I need an account to ask about a stay?",
     questionHi: "क्या ठहराव पूछने के लिए खाता चाहिए?",
-    answer: "No. Send the enquiry form with your name, phone, dates, guests, and tent type, or WhatsApp +91 99363 99677.",
-    answerHi: "नहीं। अपना नाम, फ़ोन, तिथियाँ, अतिथि और टेंट का प्रकार फ़ॉर्म में भेजें, या व्हाट्सएप +91 99363 99677 पर लिखें।",
+    answer: "No. Send the enquiry form with your phone, email, dates, guests, and tent type, or WhatsApp +91 99363 99677.",
+    answerHi: "नहीं। अपना फ़ोन, ईमेल, तिथियाँ, अतिथि और टेंट का प्रकार फ़ॉर्म में भेजें, या व्हाट्सएप +91 99363 99677 पर लिखें।",
   },
   {
     question: "Where is the camp?",
