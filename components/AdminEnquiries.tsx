@@ -59,7 +59,7 @@ export function AdminEnquiries() {
             {rows.map((row) => (
               <tr key={row.id} className="border-b border-orange-100 align-top">
                 <td className="py-3 whitespace-nowrap">{new Date(row.createdAt).toLocaleString("en-IN", { timeZone: "Asia/Kolkata" })}</td>
-                <td>{row.name}<div className="text-xs text-ink/75"><a href={`tel:${row.phone}`}>{row.phone}</a></div>{row.email && <div className="text-xs text-ink/75">{row.email}</div>}</td>
+                <td>{row.email || row.name}<div className="text-xs text-ink/75"><a href={`tel:${row.phone}`}>{row.phone}</a></div>{row.name && row.name !== "Guest" && row.email ? <div className="text-xs text-ink/75">{row.name}</div> : null}</td>
                 <td>{row.tentType || "-"}<div className="text-xs">{row.checkIn || "?"} → {row.checkOut || "?"}{row.guests ? ` · ${row.guests} guests` : ""}</div></td>
                 <td className="max-w-xs whitespace-pre-wrap">{row.message || "-"}</td>
                 <td className="capitalize">{row.status}{!row.emailSent && <div className="text-xs text-ink/60">email not sent</div>}</td>
