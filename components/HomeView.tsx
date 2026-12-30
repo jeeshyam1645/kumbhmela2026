@@ -10,7 +10,6 @@ import { cloudinaryUrl, swissCottageMedia } from "@/lib/media";
 import { localizedHref } from "@/lib/locale";
 import { CampList } from "./CampList";
 import { GuestReviews } from "./GuestReviews";
-import { MapsLink } from "./MapsLink";
 import { StayLocations } from "./StayLocations";
 import { useT } from "./Language";
 
@@ -69,9 +68,6 @@ export function HomeView({ camps, live, pujas }: { camps: CampRecord[]; live: bo
             <p className="mt-1 text-sm text-ink/70">{text}</p>
           </div>
         ))}
-        <p className="md:col-span-3">
-          <MapsLink className="text-sm font-semibold text-saffron-dark underline" />
-        </p>
       </section>
 
       <section className="mx-auto max-w-6xl px-4 py-6">
