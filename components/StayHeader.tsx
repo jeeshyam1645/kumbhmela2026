@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { localizedHref } from "@/lib/locale";
 import { site } from "@/lib/site";
-import { MapsLink } from "./MapsLink";
 import { StayLocations } from "./StayLocations";
 import { useT } from "./Language";
 
@@ -36,7 +35,6 @@ export function StayHeader({
         {t("Hosted by", "मेजबान")} {site.name}
         <span className="text-ink/60"> · {t("Family-run, book direct", "परिवार द्वारा, सीधे बुक करें")}</span>
       </p>
-      <MapsLink className="mt-2 inline-block text-sm font-semibold text-saffron-dark underline" />
     </header>
   );
 }

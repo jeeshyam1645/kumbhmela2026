@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { MapsLink } from "@/components/MapsLink";
 import { GuideCta, GuideFaqs } from "@/components/GuideExtras";
 import { pageMeta, site, stayLocationCopy } from "@/lib/site";
 
@@ -53,8 +52,7 @@ export default function ReachGuidePage() {
 
       <h2 className="mt-10 font-serif text-3xl">From the city to the camp</h2>
       <p className="mt-3 text-ink/75">
-        {stayLocationCopy.reasonEn} Staff are on site in a guarded compound. Call {site.phoneDisplay} or send the enquiry form with your arrival point. The team aims to call within 2 hours. You do not need an account.{" "}
-        <MapsLink className="font-semibold text-saffron-dark underline" />
+        {stayLocationCopy.reasonEn} Staff are on site in a guarded compound. Call {site.phoneDisplay} or send the enquiry form with your arrival point. The team aims to call within 2 hours. You do not need an account.
       </p>
 
       <h2 className="mt-10 font-serif text-3xl">Source</h2>

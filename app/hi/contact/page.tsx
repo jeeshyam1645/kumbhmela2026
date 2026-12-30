@@ -1,7 +1,6 @@
 import { CancellationSummary } from "@/components/CancellationSummary";
 import { EnquiryForm } from "@/components/EnquiryForm";
 import { GuestReviews } from "@/components/GuestReviews";
-import { MapsLink } from "@/components/MapsLink";
 import { pageMeta, site, stayLocationCopy } from "@/lib/site";
 
 export const metadata = pageMeta(
@@ -27,8 +26,6 @@ export default async function HindiContactPage({ searchParams }: { searchParams:
         <a className="block" href={`tel:${site.phone}`}>{site.phoneDisplay}</a>
         <a className="block" href={`mailto:${site.email}`}>{site.email}</a>
         <p>प्रयागराज, उत्तर प्रदेश। {stayLocationCopy.reasonHi}</p>
-        <MapsLink className="btn-ghost w-full" kind="open" />
-        <MapsLink className="inline-block font-semibold text-saffron-dark underline" />
         <CancellationSummary />
         <p className="text-ink/80">सात्विक भोजन, सुरक्षित परिसर, और पुरोहित की व्यवस्था ठहराव का हिस्सा हैं।</p>
       </aside>

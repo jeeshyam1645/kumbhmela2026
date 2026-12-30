@@ -16,7 +16,6 @@ export const site = {
   whatsapp: "919936399677",
   email: "maghmelastays@gmail.com",
   ogImage: "https://maghmelastays.in/og-image.jpg",
-  mapsUrl: "https://maps.app.goo.gl/JJhG45QCDnnVF4BZ7",
 };
 
 export const tentOffers = [
@@ -147,8 +146,6 @@ export function lodgingJsonLd() {
     email: site.email,
     image: site.ogImage,
     description: stayLocationCopy.reasonEn,
-    sameAs: [site.mapsUrl],
-    hasMap: site.mapsUrl,
     geo: {
       "@type": "GeoCoordinates",
       latitude: 25.4246,
